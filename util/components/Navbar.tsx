@@ -1,70 +1,78 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Menu, X, Zap } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navItems = [
-    { path: '/', label: 'Home' },
-    { path: '/events', label: 'Events' },
-    { path: '/competitions', label: 'Competitions' },
+    { path: "/", label: "Home" },
+    { path: "/events", label: "Events" },
+    { path: "/competitions", label: "Competitions" },
   ];
 
   const isActive = (path: string) => pathname === path;
+  const light = isHome && !isScrolled && !isOpen;
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-gray-900/95 backdrop-blur-lg shadow-lg' : 'bg-transparent'
-      }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <div className="flex items-center">
-            <Link href="/" className="flex items-center space-x-2 group">
-              {/* <img src='events/logo.png' className="h-8 w-8 text-yellow-400 transform group-hover:rotate-12 transition-transform" /> */}
-              <span className="text-xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-yellow-400 to-orange-500">
-                CELESTRA
-              </span>
+    <nav
+      className={`fixed w-full z-50 transition-all duration-500 ${
+        light
+          ? "bg-transparent text-cel-cream"
+          : "bg-cel-off/92 text-cel-charcoal backdrop-blur-md border-b border-cel-charcoal/10"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="flex items-center justify-between h-20">
+          <Link href="/" className="flex items-baseline gap-2">
+            <span className="font-display text-2xl leading-none tracking-tight">
+              CELESTRA
+            </span>
+            <span className="font-display text-lg text-cel-yellow">&rsquo;27</span>
+          </Link>
+
+          <div className="hidden md:flex items-center gap-1">
+            {navItems.map((item) => (
+              <Link
+                key={item.path}
+                href={item.path}
+                className={`px-4 py-2 text-[11px] tracking-[0.28em] uppercase transition-colors ${
+                  isActive(item.path)
+                    ? "text-cel-yellow"
+                    : light
+                      ? "text-cel-cream/80 hover:text-cel-yellow"
+                      : "text-cel-charcoal/70 hover:text-cel-blue"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link href="/events" className="ml-4 cta-pill !py-2.5 !px-4">
+              Register
             </Link>
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-1">
-              {navItems.map((item) => (
-                <Link
-                  key={item.path}
-                  href={item.path}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${isActive(item.path)
-                    ? 'bg-yellow-400/10 text-yellow-400'
-                    : 'text-gray-300 hover:text-yellow-400 hover:bg-yellow-400/5'
-                    }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
-
-            </div>
-          </div>
-
-          {/* Mobile menu button */}
           <div className="md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-lg text-gray-400 hover:text-yellow-400 hover:bg-yellow-400/5 transition-colors focus:outline-none"
+              className="inline-flex items-center justify-center p-2 transition-colors focus:outline-none"
+              aria-label="Toggle menu"
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -72,24 +80,28 @@ function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Navigation */}
       {isOpen && (
-        <div className="md:hidden absolute w-full bg-gray-900/95 backdrop-blur-lg border-b border-gray-800">
-          <div className="px-2 pt-2 pb-3 space-y-1">
+        <div className="md:hidden bg-cel-off text-cel-charcoal border-t border-cel-charcoal/10">
+          <div className="px-6 py-6 space-y-2">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 href={item.path}
-                className={`block px-3 py-2 rounded-lg text-base font-medium transition-colors ${isActive(item.path)
-                  ? 'bg-yellow-400/10 text-yellow-400'
-                  : 'text-gray-300 hover:text-yellow-400 hover:bg-yellow-400/5'
-                  }`}
+                className={`block py-3 text-sm tracking-[0.28em] uppercase ${
+                  isActive(item.path) ? "text-cel-blue" : "text-cel-charcoal"
+                }`}
                 onClick={() => setIsOpen(false)}
               >
                 {item.label}
               </Link>
             ))}
-
+            <Link
+              href="/events"
+              className="mt-4 inline-flex cta-pill"
+              onClick={() => setIsOpen(false)}
+            >
+              Register
+            </Link>
           </div>
         </div>
       )}
