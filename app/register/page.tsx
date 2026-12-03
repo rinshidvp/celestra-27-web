@@ -210,83 +210,89 @@ const RegisterContent = () => {
     };
 
 
+    const field =
+        "w-full mt-2 p-3 bg-cel-off text-cel-charcoal border border-cel-charcoal/15 focus:outline-none focus:border-cel-blue";
+    const label = "block text-xs tracking-[0.22em] uppercase text-cel-charcoal/55";
+
     return (
-        <div className="min-h-screen bg-gray-900 text-gray-300 flex justify-center items-center p-6">
-            <div className="max-w-lg w-full bg-gray-800 p-8 rounded-lg shadow-lg">
+        <div className="min-h-screen bg-cel-cream text-cel-charcoal flex justify-center items-start px-6 pb-24 pt-32 md:pt-40">
+            <div className="max-w-lg w-full bg-cel-off border border-cel-charcoal/10 p-8 md:p-10">
                 {isLoading ? (
                     <div className="loader-container">
                         <div className="loader"></div>
                     </div>
                 ) : isSubmitted ? (
-                    <div className="text-center">
-                        <h2 className="text-2xl font-bold text-green-400">Registration Successful!</h2>
-                        <p className="mt-4">Thank you for registering for <span className="text-yellow-400 font-bold">{eventname}</span>.</p>
+                    <div className="text-center py-8">
+                        <p className="label-kicker text-cel-blue">Confirmed</p>
+                        <h2 className="font-display mt-4 text-4xl">Registration Successful!</h2>
+                        <p className="mt-4 text-sm text-cel-charcoal/70">Thank you for registering for <span className="text-cel-blue font-semibold">{eventname}</span>.</p>
                     </div>
                 ) : (
                     <>
-                        <h1 className="text-3xl font-bold text-yellow-400 text-center mb-6">Register for {eventname}</h1>
+                        <p className="label-kicker text-cel-blue">Entry form</p>
+                        <h1 className="font-display text-4xl md:text-5xl mt-3 mb-8 leading-tight">Register for {eventname}</h1>
                         <form onSubmit={handleSubmit} className="space-y-6">
                             <div>
-                                <label className="block text-sm font-medium text-gray-400">Name</label>
+                                <label className={label}>Name</label>
                                 <input
                                     type="text"
                                     name="member_0"
                                     value={formData.member_0}
                                     onChange={handleChange}
-                                    className="w-full mt-2 p-3 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                    className={field}
                                     required
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-400">Email(if tkm provide tkm id for offer)</label>
+                                <label className={label}>Email(if tkm provide tkm id for offer)</label>
                                 <input
                                     type="email"
                                     name="email_0"
                                     value={formData.email_0}
                                     onChange={handleChange}
-                                    className="w-full mt-2 p-3 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                    className={field}
                                     required
                                 />
                             </div>
                             <div className="flex items-center justify-between">
-                                <label className="text-sm font-medium text-gray-400">Are you a student of TKM ?</label>
+                                <label className="text-sm text-cel-charcoal/70">Are you a student of TKM ?</label>
                                 <input
                                     type="checkbox"
                                     name="tkm"
                                     checked={formData.tkm}
                                     onChange={handleChange}
-                                    className="w-6 h-6 rounded focus:ring-2 focus:ring-yellow-400"
+                                    className="w-6 h-6 accent-cel-blue"
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-400">College</label>
+                                <label className={label}>College</label>
                                 <input
                                     type="text"
                                     name="college_0"
                                     value={formData.college_0}
                                     onChange={handleChange}
-                                    className="w-full mt-2 p-3 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                    className={field}
                                     required
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-400">Phone Number</label>
+                                <label className={label}>Phone Number</label>
                                 <input
                                     type="number"
                                     name="phone_number_0"
                                     value={formData.phone_number_0}
                                     onChange={handleChange}
-                                    className="w-full mt-2 p-3 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                    className={field}
                                     required
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-400">Year</label>
+                                <label className={label}>Year</label>
                                 <select
                                     name="year_0"
                                     value={formData.year_0}
                                     onChange={handleChange}
-                                    className="w-full mt-2 p-3 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                    className={field}
                                     required
                                 >
                                     <option value="">Select Year</option>
@@ -297,12 +303,12 @@ const RegisterContent = () => {
                                 </select>
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-400">Branch</label>
+                                <label className={label}>Branch</label>
                                 <select
                                     name="branch_0"
                                     value={formData.branch_0}
                                     onChange={handleChange}
-                                    className="w-full mt-2 p-3 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                    className={field}
                                     required
                                 >
                                     <option value="">Select Branch</option>
@@ -318,26 +324,26 @@ const RegisterContent = () => {
                                 </select>
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-400">Batch</label>
+                                <label className={label}>Batch</label>
                                 <input
                                     type="text"
                                     name="batch_0"
                                     value={formData.batch_0}
                                     onChange={handleChange}
-                                    className="w-full mt-2 p-3 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                    className={field}
                                     required
                                 />
                             </div>
                             {eventfound?.isteamevent &&
                                 Array.from({ length: eventfound?.teammebercount ?? 0 }).map((_, index) => (
-                                    <div key={index} className="mt-5 border p-4 rounded-md bg-gray-700">
-                                        <p className="font-mono uppercase font-bold p-2 text-gray-300">Enter the detail of member {index + 2}</p>
+                                    <div key={index} className="mt-5 border border-cel-charcoal/15 p-4 bg-cel-cream">
+                                        <p className="label-kicker p-2 text-cel-blue">Enter the detail of member {index + 2}</p>
                                         <input
                                             type="text"
                                             name={`member_${index + 1}`}
                                             placeholder="Full Name"
                                             onChange={handleChange}
-                                            className="w-full p-3 mt-2 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                            className={field}
 
                                         />
                                         <input
@@ -345,7 +351,7 @@ const RegisterContent = () => {
                                             name={`email_${index + 1}`}
                                             placeholder="Email"
                                             onChange={handleChange}
-                                            className="w-full p-3 mt-2 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                            className={field}
 
                                         />
                                         <input
@@ -353,7 +359,7 @@ const RegisterContent = () => {
                                             name={`phone_number_${index + 1}`}
                                             placeholder="Phone Number"
                                             onChange={handleChange}
-                                            className="w-full p-3 mt-2 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                            className={field}
 
                                         />
                                         <input
@@ -361,13 +367,13 @@ const RegisterContent = () => {
                                             name={`college_${index + 1}`}
                                             placeholder="College"
                                             onChange={handleChange}
-                                            className="w-full p-3 mt-2 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                            className={field}
 
                                         />
                                         <select
                                             name={`year_${index + 1}`}
                                             onChange={handleChange}
-                                            className="w-full p-3 mt-2 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                            className={field}
                                         >
                                             <option value="">Choose Year</option>
                                             <option value="1">1st Year</option>
@@ -378,7 +384,7 @@ const RegisterContent = () => {
                                         <select
                                             name={`branch_${index + 1}`}
                                             onChange={handleChange}
-                                            className="w-full p-3 mt-2 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                            className={field}
                                         >
                                             <option value="">Choose Branch</option>
                                             <option value={"ece"}>ECE (T)</option>
@@ -394,7 +400,7 @@ const RegisterContent = () => {
                                         <select
                                             name={`batch_${index + 1}`}
                                             onChange={handleChange}
-                                            className="w-full p-3 mt-2 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                            className={field}
                                         >
                                             <option value="">Choose Batch</option>
                                             <option value="A">A</option>
@@ -406,13 +412,13 @@ const RegisterContent = () => {
                             {
                                 eventType !== "competition" ? <>
                                     <div className="flex items-center justify-between">
-                                        <label className="text-sm font-medium text-gray-400">Are you an IEI Member?</label>
+                                        <label className="text-sm text-cel-charcoal/70">Are you an IEI Member?</label>
                                         <input
                                             type="checkbox"
                                             name="isIEIMember"
                                             checked={formData.isIEIMember}
                                             onChange={handleChange}
-                                            className="w-6 h-6 rounded focus:ring-2 focus:ring-yellow-400"
+                                            className="w-6 h-6 accent-cel-blue"
                                         />
                                     </div>
                                 </> : <></>
@@ -421,19 +427,19 @@ const RegisterContent = () => {
 
                             {formData.isIEIMember && (
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-400">Membership ID</label>
+                                    <label className={label}>Membership ID</label>
                                     <input
                                         type="text"
                                         name="ieimembershipid"
                                         value={formData.ieimembershipid}
                                         onChange={handleChange}
-                                        className="w-full mt-2 p-3 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                        className={field}
                                         required={formData.isIEIMember}
                                     />
                                 </div>
                             )}
                             <div>
-                                <h1 className="text-xl font-bold mb-4">Payment</h1>
+                                <h1 className="font-display text-2xl mb-4">Payment</h1>
 
                                 {eventfound?.qrcode && eventfound.qrcode.length > 0 && (
                                     <>
@@ -457,36 +463,36 @@ const RegisterContent = () => {
                                     </>
                                 )}
                                 <div>
-                                    <h1 className="text-xl font-bold mb-4 mt-4">Upload your screenshot</h1>
+                                    <h1 className="font-display text-2xl mb-4 mt-4">Upload your screenshot</h1>
 
                                 </div>
                                 <input
                                     type="file"
                                     name="transactionScreenshot"
                                     onChange={handleFileUpload}
-                                    className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-yellow-400 file:text-gray-900 hover:file:bg-yellow-300"
+                                    className="block w-full text-sm text-cel-charcoal/60 file:mr-4 file:py-2 file:px-4 file:border-0 file:text-xs file:tracking-[0.2em] file:uppercase file:font-semibold file:bg-cel-yellow file:text-cel-charcoal hover:file:bg-cel-cream"
                                     required
                                 />
                                 <div className='mt-4'>
-                                    <label className="block text-sm font-medium text-gray-400">Transaction ID</label>
+                                    <label className={label}>Transaction ID</label>
                                     <input
                                         type="text"
                                         name="transactionid"
                                         value={formData.transactionid}
                                         onChange={handleChange}
-                                        className="mt-2 p-3 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                        className={field}
                                         required
                                     />
                                 </div>
-                                {uploading && <p className="text-yellow-400">Uploading image...</p>}
+                                {uploading && <p className="text-cel-blue">Uploading image...</p>}
                             </div>
-                            <h1 className="text-xl font-bold mb-4 mt-4">Referal id?</h1>
+                            <h1 className="font-display text-2xl mb-4 mt-4">Referal id?</h1>
                             <input
                                 type="text"
                                 name="referal_id"
                                 value={formData.referal_id}
                                 onChange={handleChange}
-                                className="w-full mt-2 p-3 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                className={field}
                             />
 
                             <div>
@@ -494,7 +500,7 @@ const RegisterContent = () => {
                             </div>
                             <button
                                 type="submit"
-                                className="w-full bg-yellow-500 text-gray-900 py-3 rounded-md font-bold hover:bg-yellow-400 transition-colors"
+                                className="cta-pill w-full justify-center"
                             >
                                 Submit
                             </button>
@@ -509,7 +515,7 @@ const RegisterContent = () => {
 const Register = () => {
     return (
         <Suspense fallback={
-            <div className="min-h-screen bg-gray-900 text-gray-300 flex justify-center items-center p-6">
+            <div className="min-h-screen bg-cel-cream text-cel-charcoal flex justify-center items-center p-6">
                 <div className="loader-container">
                     <div className="loader"></div>
                 </div>
