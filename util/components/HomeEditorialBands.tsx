@@ -70,9 +70,9 @@ export function EditorialIndexSection() {
   }, []);
 
   return (
-    <section className="relative bg-cel-off py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <section className="relative bg-cel-off py-14 md:py-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-6">
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -80,7 +80,7 @@ export function EditorialIndexSection() {
             transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
           >
             <p className="label-kicker text-cel-deep">Catalogue · Index</p>
-            <h2 className="font-display mt-4 max-w-3xl text-4xl leading-[1.04] md:text-6xl">
+            <h2 className="font-display mt-3 max-w-3xl text-[2rem] leading-[1.06] sm:text-4xl md:mt-4 md:text-6xl">
               Three days of{" "}
               <em className="italic font-normal text-cel-deep">invention</em>,
               competition, and{" "}
@@ -103,19 +103,19 @@ export function EditorialIndexSection() {
           </motion.p>
         </div>
 
-        <div className="mt-16 grid border-y border-cel-charcoal/15 md:grid-cols-3 md:divide-x md:divide-cel-charcoal/15">
+        <div className="mt-10 grid border-y border-cel-charcoal/15 md:mt-14 md:grid-cols-3 md:divide-x md:divide-cel-charcoal/15">
           {indexItems.map((item, index) => (
             <motion.article
               key={item.n}
               initial={prefersReduced ? false : { opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{
                 duration: 0.85,
                 delay: index * 0.11,
                 ease: EDITORIAL_EASE,
               }}
-              className="group relative flex flex-col justify-between border-t border-cel-charcoal/15 bg-cel-off p-8 transition-colors duration-500 first:border-t-0 hover:bg-cel-cream/50 md:border-t-0 md:p-10"
+              className="group relative flex flex-col justify-between border-t border-cel-charcoal/15 bg-cel-off p-5 transition-colors duration-500 first:border-t-0 hover:bg-cel-cream/45 sm:p-6 md:border-t-0 md:p-8"
             >
               {/* Crisp signal-canary top accent hairline on hover */}
               <span
@@ -126,7 +126,7 @@ export function EditorialIndexSection() {
               <div>
                 <div className="flex items-baseline justify-between gap-4">
                   <p
-                    className="font-display text-5xl text-cel-deep/35 transition-colors duration-400 group-hover:text-cel-deep"
+                    className="font-display text-4xl text-cel-deep/35 transition-colors duration-400 group-hover:text-cel-deep md:text-5xl"
                     aria-hidden="true"
                   >
                     {item.n}
@@ -135,43 +135,49 @@ export function EditorialIndexSection() {
                     <span className="label-kicker block !text-[10px] text-cel-charcoal/55">
                       {item.tag}
                     </span>
-                    <span className="mt-1 inline-block border border-cel-charcoal/15 bg-cel-cream/70 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-cel-deep">
+                    <span className="mt-1 inline-block border border-cel-charcoal/15 bg-cel-cream/75 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-cel-deep">
                       {item.countBadge}
                     </span>
                   </div>
                 </div>
 
-                {/* Archival Framed Poster Preview with .img-offset yellow shadow on hover */}
-                <div className="mt-7 mb-7 pr-3 pb-3">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-cel-charcoal/15 bg-cel-charcoal/10 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[8px_8px_0_0_var(--cel-yellow)] md:shadow-[0px_0px_0_0_var(--cel-yellow)] md:group-hover:-translate-x-1 md:group-hover:-translate-y-1 md:group-hover:shadow-[10px_10px_0_0_var(--cel-yellow)]">
-                    <Image
-                      src={item.previewImage}
-                      alt={`${item.previewTitle} — featured in ${item.title}`}
-                      fill
-                      sizes="(max-width: 768px) 90vw, 360px"
-                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-cel-charcoal/65 via-transparent to-transparent"
-                    />
-                    <span className="absolute bottom-2.5 left-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-cel-cream">
-                      Featured · {item.previewTitle}
+                {/* Archival Museum-Matted Full 4:5 Poster Plate (Zero Crop, Caption Below) */}
+                <Link
+                  href={item.href}
+                  className="mt-5 mb-5 block border border-cel-charcoal/12 bg-cel-cream/55 p-3 transition-colors duration-500 group-hover:border-cel-charcoal/25 group-hover:bg-cel-cream/85 sm:p-4 md:my-6"
+                >
+                  <div className="mx-auto w-[176px] pr-1.5 pb-1.5 sm:w-[200px] md:w-full md:max-w-[224px] md:pr-2 md:pb-2">
+                    <div className="relative aspect-[4/5] w-full overflow-hidden border border-cel-charcoal/15 bg-cel-off shadow-[6px_6px_0_0_var(--cel-yellow)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:shadow-[0px_0px_0_0_var(--cel-yellow)] md:group-hover:-translate-x-0.5 md:group-hover:-translate-y-0.5 md:group-hover:shadow-[8px_8px_0_0_var(--cel-yellow)]">
+                      <Image
+                        src={item.previewImage}
+                        alt={`${item.previewTitle} — featured in ${item.title}`}
+                        fill
+                        sizes="(max-width: 640px) 180px, (max-width: 768px) 200px, 230px"
+                        className="object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+                      />
+                    </div>
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-cel-charcoal/12 pt-2 text-[10px] uppercase tracking-[0.2em]">
+                    <span className="font-semibold text-cel-charcoal/55">
+                      Featured
+                    </span>
+                    <span className="truncate font-semibold text-cel-deep">
+                      {item.previewTitle}
                     </span>
                   </div>
-                </div>
+                </Link>
 
-                <h3 className="font-display text-2xl leading-tight text-cel-charcoal transition-colors duration-300 group-hover:text-cel-deep md:text-3xl">
+                <h3 className="font-display text-2xl leading-tight text-cel-charcoal transition-colors duration-300 group-hover:text-cel-deep md:text-[1.75rem]">
                   {item.title}
                 </h3>
-                <p className="mt-4 text-sm leading-relaxed text-cel-charcoal/80 md:text-base">
+                <p className="mt-2.5 text-sm leading-relaxed text-cel-charcoal/80 md:mt-3 md:text-[15px]">
                   {item.body}
                 </p>
               </div>
 
               <Link
                 href={item.href}
-                className="mt-8 inline-flex min-h-11 items-center gap-2 border-t border-cel-charcoal/12 pt-5 text-[11px] font-semibold uppercase tracking-[0.26em] text-cel-deep transition-transform duration-300 group-hover:translate-x-1"
+                className="mt-6 inline-flex min-h-10 items-center gap-2 border-t border-cel-charcoal/12 pt-4 text-[11px] font-semibold uppercase tracking-[0.24em] text-cel-deep transition-transform duration-300 group-hover:translate-x-1 md:mt-7"
               >
                 Explore track
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -235,7 +241,7 @@ export function AboutEditorialSection() {
         />
       </motion.div>
 
-      <div className="relative z-10 mx-auto grid max-w-7xl items-end gap-12 px-6 py-24 md:grid-cols-12 md:py-32">
+      <div className="relative z-10 mx-auto grid max-w-7xl items-end gap-10 px-5 py-16 sm:px-6 md:grid-cols-12 md:gap-12 md:py-28">
         <motion.div
           className="md:col-span-7"
           initial={prefersReduced ? false : { opacity: 0, y: 26 }}
@@ -284,7 +290,7 @@ export function AboutEditorialSection() {
           transition={{ duration: 0.85, delay: 0.14, ease: EDITORIAL_EASE }}
         >
           {/* Blueprint Venue Dossier Card with drafting crosshairs & hover-twist colophon seal */}
-          <div className="group relative border border-cel-cream/20 bg-cel-charcoal/85 p-8">
+          <div className="group relative border border-cel-cream/20 bg-cel-charcoal/85 p-6 md:p-8">
             <BlueprintCrosshair position="-left-[7px] -top-[7px]" />
             <BlueprintCrosshair position="-right-[7px] -top-[7px]" />
             <BlueprintCrosshair position="-left-[7px] -bottom-[7px]" />

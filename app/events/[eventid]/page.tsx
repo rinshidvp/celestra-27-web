@@ -108,17 +108,17 @@ const EventDetails: React.FC = () => {
 
     return (
         <div className="relative min-h-screen bg-cel-off text-cel-charcoal">
-            <div className="mx-auto grid max-w-7xl gap-12 px-6 pb-24 pt-32 md:grid-cols-12 md:pt-40">
+            <div className="mx-auto grid max-w-7xl gap-10 px-5 pb-16 pt-28 sm:px-6 md:grid-cols-12 md:gap-12 md:pb-24 md:pt-40">
                 <div className="md:col-span-5">
                     <p className="label-kicker text-cel-deep">Event dossier</p>
-                    <div className="mr-[18px] mb-[18px] mt-6">
-                        <div className="img-offset overflow-hidden bg-cel-cream">
+                    <div className="mx-auto mt-5 max-w-[260px] pr-2.5 pb-2.5 sm:max-w-[320px] md:mx-0 md:mt-6 md:max-w-none md:pr-[18px] md:pb-[18px]">
+                        <div className="aspect-[4/5] overflow-hidden border border-cel-charcoal/15 bg-cel-cream shadow-[10px_10px_0_0_var(--cel-yellow)] md:shadow-[18px_18px_0_0_var(--cel-yellow)]">
                             <img
                                 src={event.image}
                                 alt={event.title}
                                 width={600}
                                 height={750}
-                                className="h-auto w-full object-cover"
+                                className="h-full w-full object-contain"
                             />
                         </div>
                     </div>

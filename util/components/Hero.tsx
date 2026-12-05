@@ -28,7 +28,7 @@ export default function Hero() {
   });
 
   // Scroll-linked celestial instrument motion
-  const astrolabeY = useTransform(scrollYProgress, [0, 1], [-24, 72]);
+  const astrolabeY = useTransform(scrollYProgress, [0, 1], [-18, 48]);
   const ringRotate = useTransform(scrollYProgress, [0, 1], [-16, 44]);
   const innerRingRotate = useTransform(scrollYProgress, [0, 1], [18, -36]);
 
@@ -77,53 +77,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Desktop Celestial Astrolabe Instrument — anchored cleanly in upper-right open sky, never behind colophon text */}
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[4%] top-[21%] hidden md:block lg:right-[7%] lg:top-[18%] will-change-transform"
-        style={
-          prefersReduced
-            ? undefined
-            : { x: astrolabeMouseX, y: astrolabeY }
-        }
-      >
-        <motion.div
-          className="relative flex h-[21rem] w-[21rem] items-center justify-center lg:h-[26rem] lg:w-[26rem]"
-          style={prefersReduced ? undefined : { y: astrolabeMouseY }}
-        >
-          {/* Soft atmospheric solar corona glow (no flat yellow circle) */}
-          <div className="float-c absolute inset-6 rounded-full bg-cel-yellow/[0.14] blur-3xl" />
-
-          {/* Outer calibrated orbital ring with cardinal ticks & zenith star */}
-          <motion.div
-            className="absolute inset-0 rounded-full border border-cel-cream/20"
-            style={prefersReduced ? undefined : { rotate: ringRotate }}
-          >
-            <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-cel-yellow" />
-            <span className="absolute -bottom-1.5 left-1/2 h-3 w-px -translate-x-1/2 bg-cel-cream/45" />
-            <span className="absolute -left-1.5 top-1/2 h-px w-3 -translate-y-1/2 bg-cel-cream/45" />
-            <span className="absolute -right-1.5 top-1/2 h-px w-3 -translate-y-1/2 bg-cel-cream/45" />
-          </motion.div>
-
-          {/* Inner counter-rotating meridian ring */}
-          <motion.div
-            className="absolute inset-9 rounded-full border border-cel-cream/12"
-            style={prefersReduced ? undefined : { rotate: innerRingRotate }}
-          >
-            <span className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-cel-cream/65" />
-          </motion.div>
-
-          {/* Scroll-wound Kinetic CELESTRA Astrolabe Mark */}
-          <CelestraMark
-            mode="scroll"
-            scrollProgress={scrollYProgress}
-            scrollRange={[-20, 68]}
-            decorative
-            className="h-52 w-52 text-cel-cream/[0.22] lg:h-64 lg:w-64"
-          />
-        </motion.div>
-      </motion.div>
-
       {/* Foreground Editorial Composition */}
       <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-between px-5 pb-20 pt-22 sm:px-6 md:pb-32 md:pt-32">
         {/* Top Archival Colophon Bar */}
@@ -167,7 +120,7 @@ export default function Hero() {
         </div>
 
         {/* Centerpiece Exhibition Stage */}
-        <div className="my-auto py-6 md:py-10">
+        <div className="my-auto py-6 md:flex md:items-center md:justify-between md:gap-8 md:py-10 lg:gap-12">
           {/* Mobile-only Sculptural Celestial Astrolabe Crest (zero text collision) */}
           <motion.div
             aria-hidden="true"
@@ -203,7 +156,7 @@ export default function Hero() {
           </motion.div>
 
           {/* Monumental Single-Line Masthead Lockup */}
-          <div className="text-center md:text-left">
+          <div className="min-w-0 text-center md:text-left">
             <motion.h1
               className="font-display hero-title text-cel-cream"
               aria-label="CELESTRA '27"
@@ -215,7 +168,7 @@ export default function Hero() {
                 aria-hidden="true"
                 className="inline-flex flex-nowrap items-baseline whitespace-nowrap"
               >
-                <span className="inline-flex overflow-hidden py-[0.06em]">
+                <span className="inline-flex overflow-clip py-[0.06em]">
                   {TITLE_LETTERS.map((letter, idx) => (
                     <motion.span
                       key={`${letter}-${idx}`}
@@ -234,11 +187,11 @@ export default function Hero() {
                     </motion.span>
                   ))}
                 </span>
-                <span className="ml-1.5 inline-block overflow-hidden py-[0.06em] pr-1 align-top sm:ml-3 md:ml-5">
+                <span className="hero-year ml-[0.22em] inline-flex overflow-clip pb-[0.16em] pt-[0.08em] pr-[0.14em]">
                   <motion.span
-                    className="hero-year inline-block italic text-cel-yellow will-change-transform"
+                    className="inline-block italic text-cel-yellow will-change-transform"
                     variants={{
-                      hidden: { y: "110%", opacity: 0 },
+                      hidden: { y: "120%", opacity: 0 },
                       visible: { y: "0%", opacity: 1 },
                     }}
                     transition={{
@@ -274,6 +227,53 @@ export default function Hero() {
               />
             </motion.div>
           </div>
+
+          {/* Desktop Celestial Astrolabe Instrument — dedicated right-hand column, zero collision with masthead */}
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none hidden shrink-0 md:block will-change-transform"
+            style={
+              prefersReduced
+                ? undefined
+                : { x: astrolabeMouseX, y: astrolabeY }
+            }
+          >
+            <motion.div
+              className="relative flex h-48 w-48 items-center justify-center lg:h-64 lg:w-64 xl:h-[21rem] xl:w-[21rem]"
+              style={prefersReduced ? undefined : { y: astrolabeMouseY }}
+            >
+              {/* Soft atmospheric solar corona glow (no flat yellow circle) */}
+              <div className="float-c absolute inset-6 rounded-full bg-cel-yellow/[0.14] blur-3xl" />
+
+              {/* Outer calibrated orbital ring with cardinal ticks & zenith star */}
+              <motion.div
+                className="absolute inset-0 rounded-full border border-cel-cream/20"
+                style={prefersReduced ? undefined : { rotate: ringRotate }}
+              >
+                <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-cel-yellow" />
+                <span className="absolute -bottom-1.5 left-1/2 h-3 w-px -translate-x-1/2 bg-cel-cream/45" />
+                <span className="absolute -left-1.5 top-1/2 h-px w-3 -translate-y-1/2 bg-cel-cream/45" />
+                <span className="absolute -right-1.5 top-1/2 h-px w-3 -translate-y-1/2 bg-cel-cream/45" />
+              </motion.div>
+
+              {/* Inner counter-rotating meridian ring */}
+              <motion.div
+                className="absolute inset-6 rounded-full border border-cel-cream/12 lg:inset-8"
+                style={prefersReduced ? undefined : { rotate: innerRingRotate }}
+              >
+                <span className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-cel-cream/65" />
+              </motion.div>
+
+              {/* Scroll-wound Kinetic CELESTRA Astrolabe Mark */}
+              <CelestraMark
+                mode="scroll"
+                scrollProgress={scrollYProgress}
+                scrollRange={[-20, 68]}
+                decorative
+                className="h-28 w-28 text-cel-cream/[0.24] lg:h-40 lg:w-40 xl:h-52 xl:w-52"
+              />
+            </motion.div>
+          </motion.div>
         </div>
 
         {/* Grounded Bottom Editorial Bar: Manifesto, CTAs & Architectural Countdown */}

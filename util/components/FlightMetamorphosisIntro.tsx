@@ -444,6 +444,19 @@ export default function FlightMetamorphosisIntro() {
     });
   });
 
+  const handleSkipIntro = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>) => {
+      const heroEl = document.getElementById("hero");
+      if (!heroEl) return;
+      e.preventDefault();
+      heroEl.scrollIntoView({
+        behavior: prefersReduced ? "auto" : "smooth",
+        block: "start",
+      });
+    },
+    [prefersReduced]
+  );
+
   // Clean static fallback for prefers-reduced-motion users
   if (prefersReduced) {
     return (
@@ -519,7 +532,9 @@ export default function FlightMetamorphosisIntro() {
             </p>
             <p className="font-display mt-2 text-3xl tracking-tight text-cel-cream md:text-4xl">
               CELESTRA{" "}
-              <span className="italic text-cel-yellow">&rsquo;27</span>
+              <span className="italic tracking-[0.02em] text-cel-yellow">
+                &rsquo;27
+              </span>
             </p>
             <div className="mt-7 w-48">
               <div className="h-[2px] w-full overflow-hidden bg-cel-cream/15">
@@ -545,18 +560,21 @@ export default function FlightMetamorphosisIntro() {
         className="relative h-[320vh] md:h-[360vh]"
       >
         <div className="paper-dots sticky top-0 h-[100svh] w-full overflow-hidden border-b border-cel-charcoal/10 text-cel-charcoal">
-          <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-between gap-2.5 px-6 pt-[5.5rem] pb-5 md:grid md:grid-cols-12 md:grid-rows-[auto_1fr_auto] md:gap-x-12 md:gap-y-0 md:pt-24 md:pb-10">
+          <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-between gap-2 px-5 pt-[5.25rem] pb-4 sm:px-6 md:grid md:grid-cols-12 md:grid-rows-[auto_1fr_auto] md:gap-x-12 md:gap-y-0 md:pt-24 md:pb-10">
             {/* Top Meta Row */}
-            <div className="flex items-center justify-between gap-4 border-b border-cel-charcoal/15 pb-2.5 md:col-span-6 md:col-start-1 md:row-start-1 md:self-start md:pb-4">
-              <p className="label-kicker !text-[11px] text-cel-deep">
+            <div className="flex items-center justify-between gap-4 border-b border-cel-charcoal/15 pb-2 md:col-span-6 md:col-start-1 md:row-start-1 md:self-start md:pb-3.5">
+              <p className="label-kicker !text-[10px] text-cel-deep sm:!text-[11px]">
                 Vol. 27 · Prologue
               </p>
               <a
                 href="#hero"
-                className="inline-flex min-h-11 items-center gap-2 border border-cel-charcoal/25 bg-cel-off/85 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-cel-charcoal backdrop-blur-xs transition-colors hover:border-cel-charcoal hover:bg-cel-yellow hover:text-cel-charcoal"
+                onClick={handleSkipIntro}
+                className="group/skip relative inline-flex min-h-9 items-center gap-1.5 px-1.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cel-charcoal/70 transition-colors hover:text-cel-deep"
               >
-                Skip intro
-                <ArrowDown className="h-3.5 w-3.5" />
+                <span className="border-b border-cel-charcoal/30 pb-0.5 transition-colors group-hover/skip:border-cel-deep">
+                  Skip
+                </span>
+                <ArrowDown className="h-3 w-3 transition-transform duration-300 group-hover/skip:translate-y-0.5" />
               </a>
             </div>
 
