@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -9,54 +10,102 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
+import events from "@/util/Data/Event";
+import competitions from "@/util/Data/competitions";
+import CelestraMark from "./CelestraMark";
 
 const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const INDEX_ITEMS = [
-  {
-    n: "01",
-    tag: "Workshops & Talks",
-    title: "Technical Extravaganza",
-    body: "Three days of cutting-edge workshops, competitions, and tech talks that push the boundaries of innovation.",
-    href: "/events",
-  },
-  {
-    n: "02",
-    tag: "Mentorship",
-    title: "Industry Leaders",
-    body: "Connect with pioneers and thought leaders from top tech companies sharing their insights and experiences.",
-    href: "/events",
-  },
-  {
-    n: "03",
-    tag: "Arenas",
-    title: "Epic Competitions",
-    body: "Showcase your skills in hackathons, coding challenges, and project exhibitions with amazing prizes.",
-    href: "/competitions",
-  },
-];
+type IndexPillar = {
+  n: string;
+  tag: string;
+  countBadge: string;
+  title: string;
+  body: string;
+  href: string;
+  previewImage: string;
+  previewTitle: string;
+};
 
 export function EditorialIndexSection() {
   const prefersReduced = useReducedMotion();
 
+  const indexItems = useMemo<IndexPillar[]>(() => {
+    const workshopCount = Math.max(1, events.length - 1);
+    const totalEventsCount = events.length;
+    const compCount = competitions.length;
+
+    return [
+      {
+        n: "01",
+        tag: "Workshops & Labs",
+        countBadge: `${String(workshopCount).padStart(2, "0")} Sessions`,
+        title: "Technical Extravaganza",
+        body: "Hands-on engineering labs spanning EV Dynamics, STM32 microcontrollers, Cloud & DevOps, Primavera, and LaTeX.",
+        href: "/events",
+        previewImage: events[0]?.image ?? "/events/EV-Dynamics/EV-Dynamics.jpeg",
+        previewTitle: events[0]?.title ?? "EV Dynamics",
+      },
+      {
+        n: "02",
+        tag: "Mentorship & Culture",
+        countBadge: `${String(totalEventsCount).padStart(2, "0")} Dossiers`,
+        title: "Industry Leaders",
+        body: "Learn directly from practicing engineers and alumni pioneers—capped by Casablanca, CELESTRA's signature cultural night.",
+        href: "/events",
+        previewImage: events[4]?.image ?? "/events/Cloud-X-DevOps/Cloud-X-DevOps.jpeg",
+        previewTitle: events[4]?.title ?? "Cloud X DevOps",
+      },
+      {
+        n: "03",
+        tag: "Arenas",
+        countBadge: `${String(compCount).padStart(2, "0")} Arenas`,
+        title: "Epic Competitions",
+        body: "Test strategy, engineering analysis, and squad synergy across Civicon, Perfect Murder II, Arcade Vault, and esports showdowns.",
+        href: "/competitions",
+        previewImage: competitions[0]?.image ?? "/events/Civicon/civicon.jpeg",
+        previewTitle: competitions[0]?.title ?? "Civicon",
+      },
+    ];
+  }, []);
+
   return (
     <section className="relative bg-cel-off py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6">
-        <motion.div
-          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
-        >
-          <p className="label-kicker text-cel-deep">Index</p>
-          <h2 className="font-display mt-4 max-w-3xl text-4xl leading-[1.05] md:text-6xl">
-            Three days of invention, competition, and atmosphere.
-          </h2>
-        </motion.div>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
+          >
+            <p className="label-kicker text-cel-deep">Catalogue · Index</p>
+            <h2 className="font-display mt-4 max-w-3xl text-4xl leading-[1.04] md:text-6xl">
+              Three days of{" "}
+              <em className="italic font-normal text-cel-deep">invention</em>,
+              competition, and{" "}
+              <em className="italic font-normal text-cel-deep">atmosphere</em>.
+            </h2>
+          </motion.div>
+
+          <motion.p
+            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: EDITORIAL_EASE }}
+            className="max-w-xs text-sm leading-relaxed text-cel-charcoal/70"
+          >
+            Explore{" "}
+            <strong className="font-semibold text-cel-charcoal">
+              {events.length + competitions.length} curated dossiers
+            </strong>{" "}
+            spanning technical workshops, arenas, and cultural showcases.
+          </motion.p>
+        </div>
 
         <div className="mt-16 grid border-y border-cel-charcoal/15 md:grid-cols-3 md:divide-x md:divide-cel-charcoal/15">
-          {INDEX_ITEMS.map((item, index) => (
-            <motion.div
+          {indexItems.map((item, index) => (
+            <motion.article
               key={item.n}
               initial={prefersReduced ? false : { opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -66,45 +115,84 @@ export function EditorialIndexSection() {
                 delay: index * 0.11,
                 ease: EDITORIAL_EASE,
               }}
-              className="group relative border-t border-cel-charcoal/15 bg-cel-off p-8 transition-colors duration-500 first:border-t-0 hover:bg-cel-cream/45 md:border-t-0 md:p-10"
+              className="group relative flex flex-col justify-between border-t border-cel-charcoal/15 bg-cel-off p-8 transition-colors duration-500 first:border-t-0 hover:bg-cel-cream/50 md:border-t-0 md:p-10"
             >
               {/* Crisp signal-canary top accent hairline on hover */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-cel-yellow transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-cel-yellow transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
               />
 
-              <div className="flex items-baseline justify-between gap-4">
-                <p
-                  className="font-display text-5xl text-cel-deep/35 transition-colors duration-400 group-hover:text-cel-deep"
-                  aria-hidden="true"
-                >
-                  {item.n}
-                </p>
-                <span className="label-kicker !text-[10px] text-cel-charcoal/55">
-                  {item.tag}
-                </span>
-              </div>
+              <div>
+                <div className="flex items-baseline justify-between gap-4">
+                  <p
+                    className="font-display text-5xl text-cel-deep/35 transition-colors duration-400 group-hover:text-cel-deep"
+                    aria-hidden="true"
+                  >
+                    {item.n}
+                  </p>
+                  <div className="text-right">
+                    <span className="label-kicker block !text-[10px] text-cel-charcoal/55">
+                      {item.tag}
+                    </span>
+                    <span className="mt-1 inline-block border border-cel-charcoal/15 bg-cel-cream/70 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-cel-deep">
+                      {item.countBadge}
+                    </span>
+                  </div>
+                </div>
 
-              <h3 className="font-display mt-6 text-2xl leading-tight md:text-3xl">
-                {item.title}
-              </h3>
-              <p className="mt-4 text-base leading-relaxed text-cel-charcoal/80">
-                {item.body}
-              </p>
+                {/* Archival Framed Poster Preview with .img-offset yellow shadow on hover */}
+                <div className="mt-7 mb-7 pr-3 pb-3">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-cel-charcoal/15 bg-cel-charcoal/10 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[8px_8px_0_0_var(--cel-yellow)] md:shadow-[0px_0px_0_0_var(--cel-yellow)] md:group-hover:-translate-x-1 md:group-hover:-translate-y-1 md:group-hover:shadow-[10px_10px_0_0_var(--cel-yellow)]">
+                    <Image
+                      src={item.previewImage}
+                      alt={`${item.previewTitle} — featured in ${item.title}`}
+                      fill
+                      sizes="(max-width: 768px) 90vw, 360px"
+                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-cel-charcoal/65 via-transparent to-transparent"
+                    />
+                    <span className="absolute bottom-2.5 left-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-cel-cream">
+                      Featured · {item.previewTitle}
+                    </span>
+                  </div>
+                </div>
+
+                <h3 className="font-display text-2xl leading-tight text-cel-charcoal transition-colors duration-300 group-hover:text-cel-deep md:text-3xl">
+                  {item.title}
+                </h3>
+                <p className="mt-4 text-sm leading-relaxed text-cel-charcoal/80 md:text-base">
+                  {item.body}
+                </p>
+              </div>
 
               <Link
                 href={item.href}
-                className="mt-8 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.26em] text-cel-deep transition-transform duration-300 group-hover:translate-x-1"
+                className="mt-8 inline-flex min-h-11 items-center gap-2 border-t border-cel-charcoal/12 pt-5 text-[11px] font-semibold uppercase tracking-[0.26em] text-cel-deep transition-transform duration-300 group-hover:translate-x-1"
               >
-                Explore
+                Explore track
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function BlueprintCrosshair({ position }: { position: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none absolute ${position} flex h-3.5 w-3.5 items-center justify-center text-cel-yellow/75`}
+    >
+      <span className="absolute h-full w-px bg-current" />
+      <span className="absolute h-px w-full bg-current" />
+    </span>
   );
 }
 
@@ -118,23 +206,33 @@ export function AboutEditorialSection() {
   });
 
   const orbitRotate = useTransform(scrollYProgress, [0, 1], [-18, 42]);
-  const orbitY = useTransform(scrollYProgress, [0, 1], [36, -36]);
+  const orbitY = useTransform(scrollYProgress, [0, 1], [32, -32]);
 
   return (
     <section
       ref={sectionRef}
       className="grain relative overflow-hidden bg-cel-charcoal text-cel-cream"
     >
-      {/* Subtle scroll-linked surrealist orbital accent echoing the Hero sky */}
+      {/* Scroll-wound monumental Kinetic Astrolabe & orbital geometry */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 hidden h-96 w-96 rounded-full border border-cel-cream/12 md:block"
-        style={
-          prefersReduced ? undefined : { rotate: orbitRotate, y: orbitY }
-        }
+        className="pointer-events-none absolute -right-24 -top-24 hidden h-[28rem] w-[28rem] items-center justify-center md:flex"
+        style={prefersReduced ? undefined : { y: orbitY }}
       >
-        <span className="absolute left-1/2 -top-1.5 h-3 w-3 -translate-x-1/2 rounded-full bg-cel-yellow/80" />
-        <span className="absolute inset-10 rounded-full border border-cel-cream/8" />
+        <motion.div
+          className="absolute inset-0 rounded-full border border-cel-cream/10"
+          style={prefersReduced ? undefined : { rotate: orbitRotate }}
+        >
+          <span className="absolute left-1/2 -top-1.5 h-3 w-3 -translate-x-1/2 rounded-full bg-cel-yellow/80" />
+          <span className="absolute inset-12 rounded-full border border-cel-cream/8" />
+        </motion.div>
+        <CelestraMark
+          mode="scroll"
+          scrollProgress={scrollYProgress}
+          scrollRange={[-30, 85]}
+          decorative
+          className="h-72 w-72 text-cel-yellow/[0.11]"
+        />
       </motion.div>
 
       <div className="relative z-10 mx-auto grid max-w-7xl items-end gap-12 px-6 py-24 md:grid-cols-12 md:py-32">
@@ -146,8 +244,9 @@ export function AboutEditorialSection() {
           transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
         >
           <p className="label-kicker text-cel-yellow">The Symposium</p>
-          <h2 className="font-display mt-5 text-4xl leading-[1.05] md:text-6xl">
-            About Celestra
+          <h2 className="font-display mt-5 text-4xl leading-[1.04] md:text-6xl">
+            About{" "}
+            <em className="italic font-normal text-cel-yellow">Celestra</em>
           </h2>
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-cel-cream/85 md:text-lg">
             Celestra is more than just a technical festival — it&apos;s a celebration of
@@ -156,6 +255,25 @@ export function AboutEditorialSection() {
             technology and engineering for an unforgettable experience of learning,
             competition, and growth.
           </p>
+
+          <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-cel-cream/15 pt-6">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-cel-cream/55">
+                Presented By
+              </p>
+              <p className="font-display mt-1 text-xl text-cel-cream">
+                IEI Students&apos; Chapter
+              </p>
+            </div>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-cel-cream/55">
+                Theme
+              </p>
+              <p className="font-display mt-1 text-xl italic text-cel-yellow">
+                Silent Metamorphosis
+              </p>
+            </div>
+          </div>
         </motion.div>
 
         <motion.div
@@ -165,15 +283,41 @@ export function AboutEditorialSection() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.85, delay: 0.14, ease: EDITORIAL_EASE }}
         >
-          <div className="border border-cel-cream/20 bg-cel-charcoal/80 p-8">
-            <p className="label-kicker text-cel-yellow">Where</p>
-            <p className="font-display mt-4 text-3xl">TKM College of Engineering</p>
-            <p className="mt-2 text-base text-cel-cream/80">Kollam, Kerala</p>
-            <div className="hairline my-8 bg-cel-cream" />
+          {/* Blueprint Venue Dossier Card with drafting crosshairs & hover-twist colophon seal */}
+          <div className="group relative border border-cel-cream/20 bg-cel-charcoal/85 p-8">
+            <BlueprintCrosshair position="-left-[7px] -top-[7px]" />
+            <BlueprintCrosshair position="-right-[7px] -top-[7px]" />
+            <BlueprintCrosshair position="-left-[7px] -bottom-[7px]" />
+            <BlueprintCrosshair position="-right-[7px] -bottom-[7px]" />
+
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="label-kicker text-cel-yellow">Venue Dossier</p>
+                <p className="mt-2 font-mono text-[11px] tracking-[0.18em] text-cel-cream/65">
+                  8.9142° N, 76.6319° E
+                </p>
+              </div>
+              <CelestraMark
+                mode="hover"
+                decorative
+                className="h-11 w-11 shrink-0 text-cel-yellow"
+              />
+            </div>
+
+            <p className="font-display mt-6 text-3xl leading-tight">
+              TKM College of Engineering
+            </p>
+            <p className="mt-2 text-sm uppercase tracking-[0.22em] text-cel-cream/75">
+              Karicode · Kollam, Kerala
+            </p>
+
+            <div className="hairline my-7 bg-cel-cream" />
+
             <p className="text-base leading-relaxed text-cel-cream/85">
               Enter through workshops and competitions — registration lives on each event
-              page.
+              dossier page.
             </p>
+
             <Link href="/events" className="cta-pill mt-8">
               Browse events
               <ArrowUpRight className="h-4 w-4" />

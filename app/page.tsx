@@ -1,6 +1,7 @@
 import FlightMetamorphosisIntro from "@/util/components/FlightMetamorphosisIntro";
 import Hero from "@/util/components/Hero";
 import MetricsBand from "@/util/components/MetricsBand";
+import EditorialMarquee from "@/util/components/EditorialMarquee";
 import PosterReel from "@/util/components/PosterReel";
 import {
   AboutEditorialSection,
@@ -13,6 +14,7 @@ export default function Home() {
       <FlightMetamorphosisIntro />
       <Hero />
       <MetricsBand />
+      <EditorialMarquee />
       <EditorialIndexSection />
       <PosterReel />
       <AboutEditorialSection />

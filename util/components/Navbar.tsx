@@ -4,22 +4,39 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import CelestraMark from "./CelestraMark";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isOverSky, setIsOverSky] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 24);
+      if (!isHome) {
+        setIsOverSky(false);
+        return;
+      }
+      const heroEl = document.getElementById("hero");
+      if (heroEl) {
+        const rect = heroEl.getBoundingClientRect();
+        setIsOverSky(rect.top <= 84 && rect.bottom > 84);
+      } else {
+        setIsOverSky(false);
+      }
     };
 
     handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, [isHome]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -37,31 +54,46 @@ function Navbar() {
   ];
 
   const isActive = (path: string) => pathname === path;
-  const light = isHome && !isScrolled && !isOpen;
+  const onSky = isHome && isOverSky && !isOpen;
+  const skyFrosted = onSky && isScrolled;
+  const lightTopTransparent = isHome && !onSky && !isScrolled && !isOpen;
 
   return (
     <nav
       className={`fixed w-full z-50 transition-all duration-500 ${
-        light
-          ? "bg-transparent text-cel-cream"
-          : "bg-cel-off/92 text-cel-charcoal backdrop-blur-md border-b border-cel-charcoal/10"
+        onSky
+          ? skyFrosted
+            ? "bg-[#043a66]/72 text-cel-cream backdrop-blur-md border-b border-cel-cream/15"
+            : "bg-transparent text-cel-cream border-b border-transparent"
+          : lightTopTransparent
+            ? "bg-transparent text-cel-charcoal border-b border-transparent"
+            : "bg-cel-off/94 text-cel-charcoal backdrop-blur-md border-b border-cel-charcoal/10"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-20">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-baseline gap-2 py-2"
+            className="group inline-flex min-h-11 items-center gap-3 py-2"
           >
-            <span className="font-display text-2xl leading-none tracking-tight">
-              CELESTRA
-            </span>
-            <span
-              className={`font-display text-lg ${
-                light ? "text-cel-yellow" : "text-cel-deep"
+            <CelestraMark
+              mode="hover"
+              decorative
+              className={`h-8 w-8 shrink-0 transition-colors duration-300 ${
+                onSky ? "text-cel-yellow" : "text-cel-deep"
               }`}
-            >
-              &rsquo;27
+            />
+            <span className="inline-flex items-baseline gap-1.5">
+              <span className="font-display text-2xl leading-none tracking-tight">
+                CELESTRA
+              </span>
+              <span
+                className={`font-display text-lg ${
+                  onSky ? "text-cel-yellow" : "text-cel-deep"
+                }`}
+              >
+                &rsquo;27
+              </span>
             </span>
           </Link>
 
@@ -72,10 +104,10 @@ function Navbar() {
                 href={item.path}
                 className={`inline-flex min-h-11 items-center px-4 py-2 text-xs font-medium tracking-[0.2em] uppercase transition-colors ${
                   isActive(item.path)
-                    ? light
+                    ? onSky
                       ? "text-cel-yellow font-semibold"
                       : "text-cel-deep font-semibold border-b-2 border-cel-deep"
-                    : light
+                    : onSky
                       ? "text-cel-cream/90 hover:text-cel-yellow"
                       : "text-cel-charcoal/80 hover:text-cel-deep"
                 }`}
@@ -93,7 +125,7 @@ function Navbar() {
               type="button"
               onClick={() => setIsOpen(!isOpen)}
               className={`inline-flex min-h-11 min-w-11 items-center justify-center p-2 transition-colors ${
-                light
+                onSky
                   ? "focus-visible:outline-cel-yellow"
                   : "focus-visible:outline-cel-deep"
               }`}

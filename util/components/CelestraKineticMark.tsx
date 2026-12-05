@@ -19,7 +19,7 @@ export default function CelestraKineticMark({
 
   return (
     <svg
-      viewBox="80 80 840 840"
+      viewBox="-40 -40 1080 1080"
       fill="none"
       role="img"
       aria-label={ariaLabel}
@@ -33,7 +33,7 @@ export default function CelestraKineticMark({
       <defs>
         {/* Optical portal mask: rotates with the slashing star to keep its inner diamond cleanly transparent */}
         <mask id={maskId}>
-          <rect x="0" y="0" width="1000" height="1000" fill="#ffffff" />
+          <rect x="-60" y="-60" width="1120" height="1120" fill="#ffffff" />
           <g className="cel-logo-spin-ccw">
             <polygon
               points="719,281 585,585 281,719 415,415"

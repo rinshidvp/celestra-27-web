@@ -58,6 +58,100 @@ select:focus-visible {
     linear-gradient(180deg, #4db7e8 0%, #078fd0 38%, #075b9b 78%, #043a66 100%);
 }
 
+/* Continuous atmospheric sky pair: Prologue bottom (#043a66) blends seamlessly into Hero top (#043a66) */
+.sky-field-prologue {
+  background:
+    radial-gradient(1100px 560px at 82% 14%, rgba(255, 213, 42, 0.24), transparent 56%),
+    radial-gradient(900px 520px at 12% 72%, rgba(7, 91, 155, 0.52), transparent 55%),
+    linear-gradient(180deg, #4db7e8 0%, #078fd0 34%, #075b9b 74%, #043a66 100%);
+}
+
+.sky-field-hero-cont {
+  background:
+    radial-gradient(640px 460px at 84% 22%, rgba(255, 213, 42, 0.24), rgba(255, 213, 42, 0.06) 42%, transparent 72%),
+    radial-gradient(900px 520px at 14% 78%, rgba(4, 58, 102, 0.72), transparent 58%),
+    radial-gradient(760px 400px at 50% 42%, rgba(7, 143, 208, 0.34), transparent 68%),
+    linear-gradient(180deg, #043a66 0%, #064d84 22%, #075b9b 52%, #064b80 82%, #043a66 100%);
+}
+
+/* Subtle architectural dot-grid over archival paper for Prologue */
+.paper-dots {
+  background-color: var(--cel-off);
+  background-image: radial-gradient(rgba(23, 25, 29, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Kinetic Brand Mark counter-rotation primitives (DESIGN.md §8) */
+.cel-mark-cw,
+.cel-mark-ccw,
+.cel-mark-core {
+  transform-origin: 500px 500px;
+}
+
+.cel-mark-orbit .cel-mark-cw {
+  animation: celMarkCW 24s linear infinite;
+}
+
+.cel-mark-orbit .cel-mark-ccw {
+  animation: celMarkCCW 24s linear infinite;
+}
+
+.cel-mark-orbit .cel-mark-core {
+  animation: celMarkCore 6s ease-in-out infinite;
+}
+
+.cel-mark-hover .cel-mark-cw,
+.cel-mark-hover .cel-mark-ccw,
+.cel-mark-hover .cel-mark-core {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .cel-mark-hover .cel-mark-cw,
+.group:focus-visible .cel-mark-hover .cel-mark-cw,
+.cel-mark-hover:hover .cel-mark-cw {
+  transform: rotate(45deg);
+}
+
+.group:hover .cel-mark-hover .cel-mark-ccw,
+.group:focus-visible .cel-mark-hover .cel-mark-ccw,
+.cel-mark-hover:hover .cel-mark-ccw {
+  transform: rotate(-45deg);
+}
+
+.group:hover .cel-mark-hover .cel-mark-core,
+.group:focus-visible .cel-mark-hover .cel-mark-core,
+.cel-mark-hover:hover .cel-mark-core {
+  transform: scale(1.08);
+}
+
+@keyframes celMarkCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes celMarkCCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes celMarkCore {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
 .grain::after {
   content: "";
   pointer-events: none;
@@ -164,15 +258,15 @@ select:focus-visible {
 }
 
 .hero-title {
-  font-size: clamp(3.25rem, 13.5vw, 12.5rem);
-  line-height: 0.82;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.45rem, 11vw, 11rem);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
   font-weight: 600;
 }
 
 .hero-year {
-  font-size: clamp(2.25rem, 9vw, 8.5rem);
-  line-height: 0.85;
+  font-size: clamp(1.6rem, 6.8vw, 7rem);
+  line-height: 0.88;
 }
 
 .editorial-num {
@@ -352,7 +446,10 @@ select:focus-visible {
   .loader,
   .cel-logo-spin-cw,
   .cel-logo-spin-ccw,
-  .cel-logo-core-pulse {
+  .cel-logo-core-pulse,
+  .cel-mark-cw,
+  .cel-mark-ccw,
+  .cel-mark-core {
     animation: none !important;
     transition: none !important;
     transform: none !important;

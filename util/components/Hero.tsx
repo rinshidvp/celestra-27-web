@@ -11,7 +11,9 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import Cloud from "./Cloud";
+import CelestraMark from "./CelestraMark";
+import CountdownStamp from "./CountdownStamp";
+import CloudHorizon from "./CloudHorizon";
 
 const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const TITLE_LETTERS = "CELESTRA".split("");
@@ -22,32 +24,27 @@ export default function Hero() {
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start start", "end start"],
+    offset: ["start end", "end start"],
   });
 
-  // Scroll-linked 3-depth parallax planes
-  const farScrollY = useTransform(scrollYProgress, [0, 1], [0, 130]);
-  const midScrollY = useTransform(scrollYProgress, [0, 1], [0, 75]);
-  const leftCloudX = useTransform(scrollYProgress, [0, 1], [0, -48]);
-  const rightCloudX = useTransform(scrollYProgress, [0, 1], [0, 56]);
-  const ringRotate = useTransform(scrollYProgress, [0, 1], [0, 32]);
-  const contentScrollY = useTransform(scrollYProgress, [0, 1], [0, -44]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
-  const cueOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
+  // Scroll-linked celestial instrument motion
+  const astrolabeY = useTransform(scrollYProgress, [0, 1], [-24, 72]);
+  const ringRotate = useTransform(scrollYProgress, [0, 1], [-16, 44]);
+  const innerRingRotate = useTransform(scrollYProgress, [0, 1], [18, -36]);
 
-  // Smooth spring-damped cursor parallax
+  // Smooth spring-damped cursor parallax (pointer: fine desktop only)
   const rawMouseX = useMotionValue(0);
   const rawMouseY = useMotionValue(0);
-  const smoothMouseX = useSpring(rawMouseX, { stiffness: 80, damping: 24, mass: 0.5 });
-  const smoothMouseY = useSpring(rawMouseY, { stiffness: 80, damping: 24, mass: 0.5 });
+  const smoothMouseX = useSpring(rawMouseX, { stiffness: 75, damping: 26, mass: 0.5 });
+  const smoothMouseY = useSpring(rawMouseY, { stiffness: 75, damping: 26, mass: 0.5 });
 
-  const farMouseX = useTransform(smoothMouseX, (v) => v * 10);
-  const farMouseY = useTransform(smoothMouseY, (v) => v * 7);
-  const midMouseX = useTransform(smoothMouseX, (v) => v * 22);
-  const midMouseY = useTransform(smoothMouseY, (v) => v * 15);
+  const astrolabeMouseX = useTransform(smoothMouseX, (v) => v * 16);
+  const astrolabeMouseY = useTransform(smoothMouseY, (v) => v * 12);
 
   useEffect(() => {
     if (prefersReduced) return;
+    if (typeof window === "undefined") return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
 
     const onMove = (event: MouseEvent) => {
       rawMouseX.set((event.clientX / window.innerWidth - 0.5) * 2);
@@ -62,217 +59,272 @@ export default function Hero() {
     <section
       id="hero"
       ref={sectionRef}
-      className="sky-field grain relative min-h-[100svh] overflow-hidden text-cel-cream"
+      className="sky-field-hero-cont grain relative min-h-[100svh] overflow-hidden text-cel-cream"
     >
-      {/* Top atmospheric vignette */}
+      {/* Seamless atmospheric continuation from Prologue bottom (#043a66) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#043a66]/55 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#043a66] via-[#043a66]/55 to-transparent"
       />
 
-      {/* Plane 1: Far depth (ghosted 27 numeral & luminous sun sphere) */}
-      <motion.div
+      {/* Subtle architectural Swiss grid hairlines (desktop atmosphere) */}
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 will-change-transform"
-        style={
-          prefersReduced
-            ? undefined
-            : { x: farMouseX, y: farScrollY }
-        }
+        className="pointer-events-none absolute inset-0 mx-auto hidden max-w-7xl px-6 md:block"
       >
-        <motion.div
-          className="absolute inset-0"
-          style={prefersReduced ? undefined : { y: farMouseY }}
-        >
-          <span className="editorial-num absolute -left-6 top-28 text-white md:left-8 md:top-32">
-            27
-          </span>
-          <div className="float-c absolute right-[-8%] top-[12%] h-52 w-52 rounded-full bg-cel-yellow/85 blur-[2px] md:right-[10%] md:h-72 md:w-72" />
-        </motion.div>
-      </motion.div>
+        <div className="relative h-full w-full border-x border-cel-cream/[0.07]">
+          <span className="absolute inset-y-0 left-1/2 w-px bg-cel-cream/[0.05]" />
+        </div>
+      </div>
 
-      {/* Plane 2: Mid depth (orbital ring, wireframe square & drifting clouds) */}
+      {/* Desktop Celestial Astrolabe Instrument — anchored cleanly in upper-right open sky, never behind colophon text */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 will-change-transform"
+        className="pointer-events-none absolute right-[4%] top-[21%] hidden md:block lg:right-[7%] lg:top-[18%] will-change-transform"
         style={
           prefersReduced
             ? undefined
-            : { x: midMouseX, y: midScrollY }
+            : { x: astrolabeMouseX, y: astrolabeY }
         }
       >
         <motion.div
-          className="absolute inset-0"
-          style={prefersReduced ? undefined : { y: midMouseY }}
+          className="relative flex h-[21rem] w-[21rem] items-center justify-center lg:h-[26rem] lg:w-[26rem]"
+          style={prefersReduced ? undefined : { y: astrolabeMouseY }}
         >
+          {/* Soft atmospheric solar corona glow (no flat yellow circle) */}
+          <div className="float-c absolute inset-6 rounded-full bg-cel-yellow/[0.14] blur-3xl" />
+
+          {/* Outer calibrated orbital ring with cardinal ticks & zenith star */}
           <motion.div
-            className="absolute right-[12%] top-[18%] h-60 w-60 rounded-full border border-cel-cream/30 md:right-[18%] md:h-80 md:w-80"
+            className="absolute inset-0 rounded-full border border-cel-cream/20"
             style={prefersReduced ? undefined : { rotate: ringRotate }}
           >
             <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-cel-yellow" />
+            <span className="absolute -bottom-1.5 left-1/2 h-3 w-px -translate-x-1/2 bg-cel-cream/45" />
+            <span className="absolute -left-1.5 top-1/2 h-px w-3 -translate-y-1/2 bg-cel-cream/45" />
+            <span className="absolute -right-1.5 top-1/2 h-px w-3 -translate-y-1/2 bg-cel-cream/45" />
           </motion.div>
 
+          {/* Inner counter-rotating meridian ring */}
           <motion.div
-            className="absolute -left-12 top-44 md:top-48"
-            style={prefersReduced ? undefined : { x: leftCloudX }}
+            className="absolute inset-9 rounded-full border border-cel-cream/12"
+            style={prefersReduced ? undefined : { rotate: innerRingRotate }}
           >
-            <Cloud className="cloud-slow w-56 opacity-40 md:w-72" />
+            <span className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-cel-cream/65" />
           </motion.div>
 
-          <motion.div
-            className="absolute -right-16 top-[46%]"
-            style={prefersReduced ? undefined : { x: rightCloudX }}
-          >
-            <Cloud className="cloud-slow w-64 opacity-40 md:w-96" />
-          </motion.div>
-
-          <Cloud className="absolute bottom-[6%] left-[2%] w-44 opacity-25 md:bottom-[10%] md:left-[6%] md:w-64" />
-          <div className="float-a absolute left-[10%] top-[34%] hidden h-20 w-20 rotate-12 border border-cel-cream/25 lg:block" />
-          <div className="absolute bottom-[12%] right-[28%] h-3 w-3 rounded-full bg-cel-yellow" />
+          {/* Scroll-wound Kinetic CELESTRA Astrolabe Mark */}
+          <CelestraMark
+            mode="scroll"
+            scrollProgress={scrollYProgress}
+            scrollRange={[-20, 68]}
+            decorative
+            className="h-52 w-52 text-cel-cream/[0.22] lg:h-64 lg:w-64"
+          />
         </motion.div>
       </motion.div>
 
-      {/* Plane 3: Foreground Editorial Masthead */}
-      <motion.div
-        className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-6 pb-16 pt-28 md:justify-between md:pb-20 md:pt-36"
-        style={
-          prefersReduced
-            ? undefined
-            : { y: contentScrollY, opacity: contentOpacity }
-        }
-      >
+      {/* Foreground Editorial Composition */}
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-between px-5 pb-20 pt-22 sm:px-6 md:pb-32 md:pt-32">
+        {/* Top Archival Colophon Bar */}
         <div>
           <motion.div
-            className="flex items-start justify-between gap-6"
-            initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: EDITORIAL_EASE }}
+            className="flex items-end justify-between gap-4"
+            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
           >
-            <p className="label-kicker max-w-[16rem] text-cel-cream">
-              Vol. 27 · IEI TKMCE
-              <span className="mt-2 block tracking-[0.2em] text-cel-cream/90">
+            <div>
+              <p className="label-kicker !text-[10px] text-cel-cream sm:!text-xs">
+                Vol. 27 · IEI TKMCE
+              </p>
+              <p className="mt-1 hidden text-[11px] font-medium uppercase tracking-[0.22em] text-cel-cream/75 md:block">
                 A technical symposium
-              </span>
-            </p>
-            <p className="hidden max-w-[14rem] text-right text-xs font-medium uppercase leading-relaxed tracking-[0.2em] text-cel-cream/90 md:block">
-              TKM College of Engineering
-              <br />
-              Kollam, Kerala
-            </p>
+              </p>
+            </div>
+
+            <div className="text-right">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-cel-cream/90 sm:text-xs">
+                <span className="md:hidden">Feb &rsquo;27 · Kollam</span>
+                <span className="hidden md:inline">TKM College of Engineering</span>
+              </p>
+              <p className="mt-1 hidden font-mono text-[11px] tracking-[0.18em] text-cel-yellow/90 md:block">
+                8.9142° N · 76.6319° E
+              </p>
+            </div>
           </motion.div>
 
-          {/* Editorial hairline drawing across the top colophon */}
+          {/* Drawing Editorial Hairline */}
           <motion.div
             aria-hidden="true"
-            className="mt-6 h-px w-full origin-left bg-cel-cream/25"
+            className="mt-4 h-px w-full origin-left bg-cel-cream/25 md:mt-5"
             initial={prefersReduced ? false : { scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 1.05, delay: 0.15, ease: EDITORIAL_EASE }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.95, delay: 0.08, ease: EDITORIAL_EASE }}
           />
         </div>
 
-        <div className="mt-12 md:mt-0">
-          {/* Masked Curtain Typography Reveal */}
-          <h1
-            className="font-display hero-title text-cel-cream"
-            aria-label="CELESTRA '27"
+        {/* Centerpiece Exhibition Stage */}
+        <div className="my-auto py-6 md:py-10">
+          {/* Mobile-only Sculptural Celestial Astrolabe Crest (zero text collision) */}
+          <motion.div
+            aria-hidden="true"
+            className="mb-6 flex flex-col items-center md:hidden"
+            initial={prefersReduced ? false : { opacity: 0, scale: 0.94 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.85, delay: 0.06, ease: EDITORIAL_EASE }}
           >
-            <span
-              aria-hidden="true"
-              className="inline-flex flex-wrap items-baseline"
+            <div className="flex w-full items-center gap-4">
+              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-cel-cream/25" />
+              <div className="relative flex h-28 w-28 items-center justify-center sm:h-32 sm:w-32">
+                <div className="absolute inset-2 rounded-full bg-cel-yellow/20 blur-xl" />
+                <div className="absolute inset-0 rounded-full border border-cel-cream/25">
+                  <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-cel-yellow" />
+                  <span className="absolute -bottom-1 left-1/2 h-2 w-px -translate-x-1/2 bg-cel-cream/50" />
+                  <span className="absolute -left-1 top-1/2 h-px w-2 -translate-y-1/2 bg-cel-cream/50" />
+                  <span className="absolute -right-1 top-1/2 h-px w-2 -translate-y-1/2 bg-cel-cream/50" />
+                </div>
+                <div className="absolute inset-3.5 rounded-full border border-cel-cream/12" />
+                <CelestraMark
+                  mode="orbit"
+                  decorative
+                  className="h-16 w-16 text-cel-yellow sm:h-20 sm:w-20"
+                />
+              </div>
+              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-cel-cream/25" />
+            </div>
+
+            <p className="mt-3 font-mono text-[10px] tracking-[0.22em] text-cel-cream/70">
+              8.9142° N · 76.6319° E
+            </p>
+          </motion.div>
+
+          {/* Monumental Single-Line Masthead Lockup */}
+          <div className="text-center md:text-left">
+            <motion.h1
+              className="font-display hero-title text-cel-cream"
+              aria-label="CELESTRA '27"
+              initial={prefersReduced ? false : "hidden"}
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
             >
-              <span className="inline-flex overflow-hidden py-[0.04em]">
-                {TITLE_LETTERS.map((letter, idx) => (
+              <span
+                aria-hidden="true"
+                className="inline-flex flex-nowrap items-baseline whitespace-nowrap"
+              >
+                <span className="inline-flex overflow-hidden py-[0.06em]">
+                  {TITLE_LETTERS.map((letter, idx) => (
+                    <motion.span
+                      key={`${letter}-${idx}`}
+                      className="inline-block will-change-transform"
+                      variants={{
+                        hidden: { y: "108%", opacity: 0 },
+                        visible: { y: "0%", opacity: 1 },
+                      }}
+                      transition={{
+                        duration: 0.85,
+                        delay: 0.04 + idx * 0.035,
+                        ease: EDITORIAL_EASE,
+                      }}
+                    >
+                      {letter}
+                    </motion.span>
+                  ))}
+                </span>
+                <span className="ml-1.5 inline-block overflow-hidden py-[0.06em] pr-1 align-top sm:ml-3 md:ml-5">
                   <motion.span
-                    key={`${letter}-${idx}`}
-                    className="inline-block will-change-transform"
-                    initial={prefersReduced ? false : { y: "108%", opacity: 0 }}
-                    animate={{ y: "0%", opacity: 1 }}
+                    className="hero-year inline-block italic text-cel-yellow will-change-transform"
+                    variants={{
+                      hidden: { y: "110%", opacity: 0 },
+                      visible: { y: "0%", opacity: 1 },
+                    }}
                     transition={{
                       duration: 0.85,
-                      delay: 0.08 + idx * 0.045,
+                      delay: 0.36,
                       ease: EDITORIAL_EASE,
                     }}
                   >
-                    {letter}
+                    &rsquo;27
                   </motion.span>
-                ))}
+                </span>
               </span>
-              <span className="ml-2 inline-block overflow-hidden py-[0.04em] align-top sm:ml-4 md:ml-6">
-                <motion.span
-                  className="hero-year inline-block text-cel-yellow will-change-transform"
-                  initial={prefersReduced ? false : { y: "110%", opacity: 0 }}
-                  animate={{ y: "0%", opacity: 1 }}
-                  transition={{
-                    duration: 0.85,
-                    delay: 0.46,
-                    ease: EDITORIAL_EASE,
-                  }}
-                >
-                  &rsquo;27
-                </motion.span>
-              </span>
-            </span>
-          </h1>
+            </motion.h1>
 
-          <div className="mt-8 flex max-w-4xl flex-col gap-8 md:mt-12 md:flex-row md:items-end md:justify-between">
-            <motion.p
-              className="max-w-md text-base leading-relaxed text-cel-cream/95 md:text-lg"
-              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.56, ease: EDITORIAL_EASE }}
-            >
-              Where innovation meets excellence. South India&apos;s premier technical
-              symposium, powered by IEI TKMCE.
-            </motion.p>
-
+            {/* Wide-Tracked Canary Subhead (Silent Metamorphosis Poster Echo) */}
             <motion.div
-              className="flex flex-col gap-3 sm:flex-row"
-              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.68, ease: EDITORIAL_EASE }}
+              className="mt-3 flex items-center justify-center gap-3 md:mt-4 md:justify-start md:gap-4"
+              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.75, delay: 0.24, ease: EDITORIAL_EASE }}
             >
-              <Link href="/events" className="cta-pill justify-center">
-                Register
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/competitions"
-                className="cta-ghost justify-center text-cel-cream"
-              >
-                Competitions
-              </Link>
+              <span
+                aria-hidden="true"
+                className="h-px w-6 bg-cel-yellow/70 md:w-10"
+              />
+              <p className="text-[10px] font-semibold uppercase tracking-[0.34em] text-cel-yellow sm:text-xs sm:tracking-[0.42em]">
+                Silent Metamorphosis
+              </p>
+              <span
+                aria-hidden="true"
+                className="h-px w-6 bg-cel-yellow/70 md:hidden"
+              />
             </motion.div>
           </div>
         </div>
-      </motion.div>
 
-      {/* Subtle Scroll Cue */}
-      {!prefersReduced && (
-        <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-6 right-6 z-20 hidden items-center gap-3 md:flex"
-          style={{ opacity: cueOpacity }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.95, ease: EDITORIAL_EASE }}
-        >
-          <span className="text-[10px] font-semibold uppercase tracking-[0.32em] text-cel-cream/80">
-            Scroll
-          </span>
-          <span className="relative h-px w-10 overflow-hidden bg-cel-cream/25">
-            <motion.span
-              className="absolute inset-y-0 left-0 w-1/2 bg-cel-yellow"
-              animate={{ x: ["-100%", "200%"] }}
-              transition={{
-                duration: 2.2,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-          </span>
-        </motion.div>
-      )}
+        {/* Grounded Bottom Editorial Bar: Manifesto, CTAs & Architectural Countdown */}
+        <div className="grid gap-6 border-t border-cel-cream/20 pt-5 md:gap-8 md:pt-7 lg:grid-cols-12 lg:items-end">
+          <motion.div
+            className="lg:col-span-6"
+            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.24, ease: EDITORIAL_EASE }}
+          >
+            <p className="max-w-lg text-sm leading-relaxed text-cel-cream/92 sm:text-base md:text-lg">
+              Where{" "}
+              <em className="font-display italic text-cel-yellow">
+                imagination
+              </em>{" "}
+              meets engineering precision. South India&apos;s premier technical
+              symposium, powered by IEI TKMCE.
+            </p>
+
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:flex sm:flex-row sm:items-center md:mt-6">
+              <Link
+                href="/events"
+                className="cta-pill justify-center !px-4 !text-[11px] sm:!px-6 sm:!text-xs"
+              >
+                Register
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
+              </Link>
+              <Link
+                href="/competitions"
+                className="cta-ghost justify-center !px-4 !text-[11px] text-cel-cream sm:!px-6 sm:!text-xs"
+              >
+                Competitions
+              </Link>
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="lg:col-span-6 lg:flex lg:justify-end"
+            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.34, ease: EDITORIAL_EASE }}
+          >
+            <CountdownStamp className="w-full max-w-md lg:w-auto lg:min-w-[380px]" />
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Painterly Cloud Horizon sealing smoothly into MetricsBand (bg-cel-cream) */}
+      <CloudHorizon />
     </section>
   );
 }
