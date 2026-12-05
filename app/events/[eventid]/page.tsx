@@ -53,36 +53,55 @@ const EventDetails: React.FC = () => {
         };
 
         fetchRegistrationCount();
-    }, [event?.link, availableSpots, registrationCount]);
+    }, [event?.link, event?.capacity]);
 
     if (!event) {
         return (
-            <h2 className="pt-32 text-center font-display text-3xl text-cel-blue">
-                Event not found
-            </h2>
+            <div className="flex min-h-[70vh] flex-col items-center justify-center bg-cel-off px-6 pt-32 pb-24 text-center text-cel-charcoal">
+                <p className="label-kicker text-cel-deep">Catalogue · 01</p>
+                <h1 className="font-display mt-4 text-4xl md:text-5xl">Event not found</h1>
+                <p className="mt-4 max-w-md text-base text-cel-charcoal/80">
+                    The event you are looking for does not exist or has been moved.
+                </p>
+                <Link href="/events" className="cta-pill mt-8">
+                    Back to Events
+                </Link>
+            </div>
         );
     }
 
     const renderRegistrationButton = () => {
         if (isLoading) {
             return (
-                <button className="mt-8 w-full border border-cel-charcoal/20 py-4 text-[11px] tracking-[0.28em] uppercase">
-                    Loading...
+                <button
+                    type="button"
+                    disabled
+                    aria-busy="true"
+                    className="mt-8 w-full min-h-12 cursor-wait border border-cel-charcoal/20 bg-cel-off py-4 text-xs font-medium tracking-[0.2em] uppercase text-cel-charcoal/70"
+                >
+                    Checking availability…
                 </button>
             );
         }
 
         if (!event.is_open || availableSpots <= 0) {
             return (
-                <button className="mt-8 w-full bg-cel-charcoal py-4 text-[11px] tracking-[0.28em] uppercase text-cel-cream">
+                <button
+                    type="button"
+                    disabled
+                    className="mt-8 w-full min-h-12 cursor-not-allowed border border-cel-charcoal/20 bg-cel-charcoal/10 py-4 text-xs font-semibold tracking-[0.2em] uppercase text-cel-charcoal/70"
+                >
                     Registration Closed
                 </button>
             );
         }
 
         return (
-            <Link href={`/Register/${event.link}?type=event`} className="mt-8 block">
-                <button className="cta-pill w-full justify-center">Register</button>
+            <Link
+                href={`/register/${event.link}?type=event`}
+                className="cta-pill mt-8 w-full justify-center"
+            >
+                Register
             </Link>
         );
     };
@@ -91,55 +110,66 @@ const EventDetails: React.FC = () => {
         <div className="relative min-h-screen bg-cel-off text-cel-charcoal">
             <div className="mx-auto grid max-w-7xl gap-12 px-6 pb-24 pt-32 md:grid-cols-12 md:pt-40">
                 <div className="md:col-span-5">
-                    <p className="label-kicker text-cel-blue">Event dossier</p>
-                    <div className="img-offset mt-6 overflow-hidden bg-cel-cream">
-                        <img
-                            src={event.image}
-                            alt={event.title}
-                            className="h-auto w-full object-cover"
-                        />
+                    <p className="label-kicker text-cel-deep">Event dossier</p>
+                    <div className="mr-[18px] mb-[18px] mt-6">
+                        <div className="img-offset overflow-hidden bg-cel-cream">
+                            <img
+                                src={event.image}
+                                alt={event.title}
+                                width={600}
+                                height={750}
+                                className="h-auto w-full object-cover"
+                            />
+                        </div>
                     </div>
                 </div>
 
                 <div className="md:col-span-7">
-                    <h1 className="font-display text-5xl leading-[0.95] md:text-7xl">{event.title}</h1>
-                    <p className="mt-8 whitespace-pre-line text-base leading-relaxed text-cel-charcoal/75">
+                    <h1 className="font-display text-4xl leading-[1.05] sm:text-5xl md:text-7xl">
+                        {event.title}
+                    </h1>
+                    <p className="mt-8 max-w-prose whitespace-pre-line text-base leading-relaxed text-cel-charcoal/85">
                         {event.description}
                     </p>
 
                     <div className="mt-10 grid gap-6 border-y border-cel-charcoal/15 py-8 sm:grid-cols-3">
                         <div>
-                            <p className="label-kicker text-cel-blue">Date & Time</p>
-                            <p className="mt-3 text-sm">{event.time}</p>
+                            <p className="label-kicker text-cel-deep">Date &amp; Time</p>
+                            <p className="mt-3 text-base">{event.time}</p>
                         </div>
                         <div>
-                            <p className="label-kicker text-cel-blue">Venue</p>
-                            <p className="mt-3 text-sm">{event.venue}</p>
+                            <p className="label-kicker text-cel-deep">Venue</p>
+                            <p className="mt-3 text-base">{event.venue}</p>
                         </div>
                         <div>
-                            <p className="label-kicker text-cel-blue">Capacity</p>
-                            <p className="mt-3 text-sm">{event.capacity} Participants</p>
+                            <p className="label-kicker text-cel-deep">Capacity</p>
+                            <p className="mt-3 text-base">{event.capacity} Participants</p>
                         </div>
                     </div>
 
                     <div className="mt-8">
-                        <h3 className="font-display text-2xl">Registration Fee</h3>
-                        <ul className="mt-4 space-y-2 text-sm text-cel-charcoal/70">
-                            <li>IEI Members (TKMCE & Non-TKMCE): Rs{event.amount[2]}</li>
-                            <li>Non-IEI Members (TKMCE): Rs{event.amount[1]}</li>
-                            <li>Non-TKMCE Participants (Non-TKMCE): Rs{event.amount[0]}</li>
+                        <h2 className="font-display text-2xl">Registration Fee</h2>
+                        <ul className="mt-4 space-y-2 text-base text-cel-charcoal/85">
+                            <li>IEI Members (TKMCE &amp; Non-TKMCE): ₹{event.amount[2]}</li>
+                            <li>Non-IEI Members (TKMCE): ₹{event.amount[1]}</li>
+                            <li>Non-TKMCE Participants: ₹{event.amount[0]}</li>
                         </ul>
                     </div>
 
-                    <h2 className="font-display mt-10 text-2xl">Coordinator</h2>
-                    <div className="mt-4 flex w-full justify-between gap-6 text-sm">
-                        <div className="flex flex-col">
-                            <h3>{event.Coordinator[0][0]}</h3>
-                            <h3>{event.Coordinator[0][1]}</h3>
-                        </div>
-                        <div className="flex flex-col">
-                            <h3>{event.Coordinator[1][0]}</h3>
-                            <h3>{event.Coordinator[1][1]}</h3>
+                    <div className="mt-10">
+                        <h2 className="font-display text-2xl">Coordinators</h2>
+                        <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                            {event.Coordinator.map(([name, phone], idx) => (
+                                <div key={idx} className="border-l-2 border-cel-deep/40 pl-4">
+                                    <p className="text-base font-medium text-cel-charcoal">{name}</p>
+                                    <a
+                                        href={`tel:${phone}`}
+                                        className="mt-1 inline-flex min-h-10 items-center text-sm text-cel-deep hover:text-cel-charcoal transition-colors"
+                                    >
+                                        {phone}
+                                    </a>
+                                </div>
+                            ))}
                         </div>
                     </div>
 
@@ -148,7 +178,7 @@ const EventDetails: React.FC = () => {
                     <div className="mt-8">
                         <Link
                             href="/events"
-                            className="text-[11px] tracking-[0.28em] uppercase text-cel-blue hover:text-cel-deep"
+                            className="inline-flex min-h-11 items-center py-2 text-xs font-semibold tracking-[0.2em] uppercase text-cel-deep hover:text-cel-charcoal transition-colors"
                         >
                             ← Back to Events
                         </Link>

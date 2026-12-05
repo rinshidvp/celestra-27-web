@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CELESTRA ’27 — Brand Mark &amp; Logo Specimen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --cel-blue: #078fd0;
+      --cel-deep: #075b9b;
+      --cel-cream: #f5e9d2;
+      --cel-yellow: #ffd52a;
+      --cel-off: #f5f5f0;
+      --cel-charcoal: #17191d;
+      --font-display: "Bodoni Moda", Georgia, serif;
+      --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--cel-off);
+      color: var(--cel-charcoal);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--cel-yellow);
+      color: var(--cel-charcoal);
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .label-kicker {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .hairline {
+      height: 1px;
+      background: currentColor;
+      opacity: 0.22;
+      border: 0;
+      margin: 0;
+    }
+
+    .sky-field {
+      background:
+        radial-gradient(1200px 600px at 80% 10%, rgba(255, 213, 42, 0.28), transparent 55%),
+        radial-gradient(900px 500px at 10% 80%, rgba(7, 91, 155, 0.55), transparent 50%),
+        linear-gradient(180deg, #4db7e8 0%, #078fd0 38%, #075b9b 78%, #043a66 100%);
+    }
+
+    .grain {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grain::after {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      opacity: 0.09;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--cel-yellow);
+      color: var(--cel-charcoal);
+      border: 0;
+      padding: 0.85rem 1.4rem;
+      min-height: 44px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .cta-pill:hover {
+      transform: translateY(-3px);
+      box-shadow: 8px 8px 0 var(--cel-charcoal);
+    }
+
+    .cta-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: transparent;
+      color: inherit;
+      border: 1px solid currentColor;
+      padding: 0.85rem 1.4rem;
+      min-height: 44px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .cta-ghost:hover {
+      background: var(--cel-cream);
+      color: var(--cel-charcoal);
+      border-color: var(--cel-cream);
+    }
+
+    /* Hero */
+    .hero {
+      color: var(--cel-cream);
+      padding: 4.5rem 0 5rem;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 7.5vw, 6.2rem);
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      margin-top: 1.25rem;
+    }
+
+    .hero-title span {
+      color: var(--cel-yellow);
+    }
+
+    .hero-lead {
+      max-width: 34rem;
+      margin: 1.75rem 0 2.25rem;
+      color: rgba(245, 233, 210, 0.88);
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-mark-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+      border: 1px solid rgba(245, 233, 210, 0.24);
+      background: rgba(23, 25, 29, 0.16);
+    }
+
+    .hero-mark-stage svg {
+      width: min(100%, 260px);
+      height: auto;
+      color: var(--cel-yellow);
+    }
+
+    /* Sections */
+    .band {
+      padding: 4.5rem 0;
+    }
+
+    .band-cream {
+      background: var(--cel-cream);
+    }
+
+    .band-charcoal {
+      background: var(--cel-charcoal);
+      color: var(--cel-cream);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+      margin-top: 0.75rem;
+    }
+
+    /* Colorway Grid */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: rgba(23, 25, 29, 0.14);
+      border: 1px solid rgba(23, 25, 29, 0.14);
+    }
+
+    .swatch-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--cel-off);
+    }
+
+    .swatch-preview {
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .swatch-preview svg {
+      width: 112px;
+      height: 112px;
+    }
+
+    .swatch-meta {
+      padding: 1.25rem 1.4rem;
+      border-top: 1px solid rgba(23, 25, 29, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: 0.82rem;
+    }
+
+    .swatch-meta strong {
+      font-weight: 600;
+      display: block;
+    }
+
+    .swatch-meta code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      opacity: 0.75;
+    }
+
+    /* Anatomy */
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .blueprint-box {
+      background: var(--cel-charcoal);
+      color: var(--cel-cream);
+      padding: 2rem;
+      border: 1px solid rgba(23, 25, 29, 0.2);
+    }
+
+    .blueprint-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .layer-btn {
+      background: transparent;
+      color: var(--cel-cream);
+      border: 1px solid rgba(245, 233, 210, 0.3);
+      padding: 0.5rem 0.9rem;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .layer-btn.active {
+      background: var(--cel-yellow);
+      color: var(--cel-charcoal);
+      border-color: var(--cel-yellow);
+    }
+
+    .anatomy-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid rgba(23, 25, 29, 0.16);
+    }
+
+    .anatomy-list li {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid rgba(23, 25, 29, 0.16);
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 1rem;
+    }
+
+    .anatomy-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--cel-deep);
+    }
+
+    .anatomy-list h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .anatomy-list p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: rgba(23, 25, 29, 0.78);
+    }
+
+    /* Lockups & Scale */
+    .lockup-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .lockup-panel {
+      padding: 2.5rem;
+      border: 1px solid rgba(23, 25, 29, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .lockup-horizontal {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .lockup-wordmark {
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .scale-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 2.25rem;
+      padding: 2rem;
+      background: var(--cel-off);
+      border: 1px solid rgba(23, 25, 29, 0.14);
+    }
+
+    .scale-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(23, 25, 29, 0.7);
+    }
+
+    /* Kinetic Motion Lab */
+    .kinetic-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .kinetic-stage {
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+      border: 1px solid rgba(245, 233, 210, 0.2);
+      position: relative;
+    }
+
+    .kinetic-stage svg {
+      width: min(100%, 270px);
+      height: auto;
+      color: var(--cel-yellow);
+    }
+
+    .kinetic-controls {
+      background: var(--cel-off);
+      border: 1px solid rgba(23, 25, 29, 0.14);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .ctrl-btn {
+      background: transparent;
+      color: var(--cel-charcoal);
+      border: 1px solid rgba(23, 25, 29, 0.28);
+      padding: 0.55rem 0.95rem;
+      min-height: 40px;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ctrl-btn.active {
+      background: var(--cel-charcoal);
+      color: var(--cel-yellow);
+      border-color: var(--cel-charcoal);
+    }
+
+    .logo-spin-cw,
+    .logo-spin-ccw,
+    .logo-core-pulse {
+      transform-origin: 500px 500px;
+    }
+
+    /* Mode 1: Continuous counter-orbit */
+    .mode-orbit .logo-spin-cw {
+      animation: celSpinCW var(--spin-dur, 16s) linear infinite;
+    }
+    .mode-orbit .logo-spin-ccw {
+      animation: celSpinCCW var(--spin-dur, 16s) linear infinite;
+    }
+    .mode-orbit .logo-core-pulse {
+      animation: celCoreBreath calc(var(--spin-dur, 16s) * 0.5) ease-in-out infinite;
+    }
+
+    /* Mode 2: Editorial breathing twist */
+    .mode-breath .logo-spin-cw {
+      animation: celBreathCW var(--spin-dur, 10s) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .mode-breath .logo-spin-ccw {
+      animation: celBreathCCW var(--spin-dur, 10s) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    /* Mode 3: Interactive hover twist */
+    .mode-hover .logo-spin-cw,
+    .mode-hover .logo-spin-ccw,
+    .mode-hover .logo-core-pulse {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mode-hover:hover .logo-spin-cw {
+      transform: rotate(45deg);
+    }
+    .mode-hover:hover .logo-spin-ccw {
+      transform: rotate(-45deg);
+    }
+    .mode-hover:hover .logo-core-pulse {
+      transform: scale(1.12);
+    }
+
+    .is-paused .logo-spin-cw,
+    .is-paused .logo-spin-ccw,
+    .is-paused .logo-core-pulse {
+      animation-play-state: paused;
+    }
+
+    @keyframes celSpinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes celSpinCCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+    @keyframes celBreathCW {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(22deg); }
+    }
+    @keyframes celBreathCCW {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-22deg); }
+    }
+    @keyframes celCoreBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* Code Block */
+    .code-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .code-panel {
+      border: 1px solid rgba(245, 233, 210, 0.18);
+      background: rgba(245, 233, 210, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid rgba(245, 233, 210, 0.14);
+    }
+
+    pre {
+      margin: 0;
+      padding: 1.25rem;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--cel-cream);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .anatomy-grid,
+      .kinetic-grid,
+      .lockup-grid,
+      .code-grid {
+        grid-template-columns: 1fr;
+      }
+      .swatch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cta-pill, .cta-ghost { transition: none; }
+      .cta-pill:hover { transform: none; box-shadow: none; }
+      .logo-spin-cw,
+      .logo-spin-ccw,
+      .logo-core-pulse {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Reusable inline SVG symbol (currentColor so any brand token applies cleanly) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="celestra-mark" viewBox="120 120 760 760">
+      <g fill="currentColor">
+        <path fill-rule="evenodd" d="M 241 239 L 598 255 L 590 258 L 244 242 L 258 589 L 255 598 Z M 759 761 L 402 745 L 410 742 L 756 758 L 742 411 L 745 402 Z" />
+        <path fill-rule="evenodd" d="M 137 863 L 273 557 L 261 259 L 557 272 L 863 137 L 727 443 L 739 741 L 443 728 Z M 313 313 L 448 318 L 360 358 L 319 449 Z M 687 687 L 552 682 L 640 642 L 681 551 Z M 281 719 L 415 415 L 719 281 L 585 585 Z" />
+        <polygon points="582,418 533,533 418,582 467,467" />
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- HERO -->
+  <header class="hero sky-field grain">
+    <div class="container hero-grid">
+      <div>
+        <p class="label-kicker" style="color: var(--cel-yellow);">Brand Identity Dossier · Vol. 27 · IEI TKMCE</p>
+        <h1 class="hero-title">CELESTRA <span>Mark</span></h1>
+        <p class="hero-lead">
+          Vector specification and editorial usage guide for the CELESTRA geometric emblem — a
+          precision-drafted skewed architectural frame pierced by a concentric rhombic star, rebuilt
+          as a clean <code>fill-rule="evenodd"</code> SVG with true transparent negative space.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="cta-pill" id="copy-svg-top">Copy Inline SVG</button>
+          <a href="#code" class="cta-ghost">HTML &amp; CSS Snippets</a>
+        </div>
+      </div>
+      <div class="hero-mark-stage" aria-label="Primary CELESTRA brand mark on sky field">
+        <svg role="img" aria-label="CELESTRA brand mark"><use href="#celestra-mark" /></svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- SURFACE & COLORWAY MATRIX -->
+  <section class="band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="label-kicker" style="color: var(--cel-blue);">Catalogue · 01</p>
+          <h2>Approved Surface Pairings</h2>
+        </div>
+        <p style="max-width: 28rem; margin: 0; font-size: 0.92rem; color: rgba(23,25,29,0.75);">
+          Use Signal Canary (<code>#ffd52a</code>) exclusively on dark or cerulean surfaces. On
+          light paper surfaces (<code>--cel-off</code>, <code>--cel-cream</code>), switch to Deep
+          Azure or Tailored Charcoal to maintain WCAG contrast.
+        </p>
+      </div>
+
+      <div class="swatch-grid">
+        <div class="swatch-card">
+          <div class="swatch-preview sky-field grain" style="color: var(--cel-yellow);">
+            <svg role="img" aria-label="Canary mark on Sky Field"><use href="#celestra-mark" /></svg>
+          </div>
+          <div class="swatch-meta">
+            <div><strong>Primary · Sky Field</strong><span>Hero &amp; Posters</span></div>
+            <code>#ffd52a / .sky-field</code>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: var(--cel-charcoal); color: var(--cel-yellow);">
+            <svg role="img" aria-label="Canary mark on Charcoal"><use href="#celestra-mark" /></svg>
+          </div>
+          <div class="swatch-meta">
+            <div><strong>Dark Editorial</strong><span>Footer &amp; Badges</span></div>
+            <code>#ffd52a / #17191d</code>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: var(--cel-off); color: var(--cel-deep);">
+            <svg role="img" aria-label="Deep Azure mark on Archival Paper"><use href="#celestra-mark" /></svg>
+          </div>
+          <div class="swatch-meta">
+            <div><strong>Light Editorial</strong><span>Navbar &amp; Dossiers</span></div>
+            <code>#075b9b / #f5f5f0</code>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: var(--cel-cream); color: var(--cel-charcoal);">
+            <svg role="img" aria-label="Charcoal mark on Editorial Cream"><use href="#celestra-mark" /></svg>
+          </div>
+          <div class="swatch-meta">
+            <div><strong>Monochrome Ink</strong><span>Print &amp; Certificates</span></div>
+            <code>#17191d / #f5e9d2</code>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: var(--cel-deep); color: var(--cel-cream);">
+            <svg role="img" aria-label="Cream mark on Deep Azure"><use href="#celestra-mark" /></svg>
+          </div>
+          <div class="swatch-meta">
+            <div><strong>Inverted Azure</strong><span>Social &amp; Passes</span></div>
+            <code>#f5e9d2 / #075b9b</code>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <div class="swatch-preview" style="background: var(--cel-off); color: var(--cel-blue);">
+            <svg role="img" aria-label="Cerulean mark on Archival Paper"><use href="#celestra-mark" /></svg>
+          </div>
+          <div class="swatch-meta">
+            <div><strong>Cerulean Accent</strong><span>Watermarks &amp; Stamps</span></div>
+            <code>#078fd0 / #f5f5f0</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GEOMETRIC ANATOMY -->
+  <section class="band band-cream">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="label-kicker" style="color: var(--cel-blue);">Catalogue · 02</p>
+          <h2>Geometric Anatomy &amp; Grid</h2>
+        </div>
+        <p style="max-width: 28rem; margin: 0; font-size: 0.92rem; color: rgba(23,25,29,0.75);">
+          Every vertex is diagonally symmetric around <code>(500, 500)</code> inside a
+          <code>760 × 760</code> cropped viewport (<code>viewBox="120 120 760 760"</code>). Toggle
+          layers below to inspect the construction.
+        </p>
+      </div>
+
+      <div class="anatomy-grid">
+        <div class="blueprint-box">
+          <div class="blueprint-controls">
+            <button type="button" class="layer-btn active" data-layer="grid">Construction Grid</button>
+            <button type="button" class="layer-btn active" data-layer="hairline">01 Hairline</button>
+            <button type="button" class="layer-btn active" data-layer="body">02 Frame &amp; Star</button>
+            <button type="button" class="layer-btn active" data-layer="core">03 Core</button>
+          </div>
+          <svg viewBox="100 100 800 800" width="100%" style="display:block;" role="img" aria-label="Geometric anatomy diagram of the CELESTRA logo">
+            <g id="bp-grid" stroke="rgba(245,233,210,0.22)" stroke-width="1" fill="none">
+              <rect x="137" y="137" width="726" height="726" stroke-dasharray="6 6" />
+              <line x1="120" y1="880" x2="880" y2="120" stroke="rgba(7,143,208,0.65)" stroke-dasharray="4 4" />
+              <line x1="120" y1="120" x2="880" y2="880" stroke="rgba(7,143,208,0.45)" stroke-dasharray="4 4" />
+              <circle cx="500" cy="500" r="5" fill="#078fd0" stroke="none" />
+              <text x="514" y="505" fill="#f5e9d2" font-size="16" font-family="monospace">(500, 500)</text>
+              <text x="790" y="130" fill="#ffd52a" font-size="15" font-family="monospace">(863, 137)</text>
+              <text x="137" y="886" fill="#ffd52a" font-size="15" font-family="monospace">(137, 863)</text>
+              <text x="150" y="232" fill="#f5e9d2" font-size="15" font-family="monospace">(241, 239)</text>
+            </g>
+            <path
+              id="bp-hairline"
+              fill="#ffd52a"
+              fill-rule="evenodd"
+              d="M 241 239 L 598 255 L 590 258 L 244 242 L 258 589 L 255 598 Z M 759 761 L 402 745 L 410 742 L 756 758 L 742 411 L 745 402 Z"
+            />
+            <path
+              id="bp-body"
+              fill="#ffd52a"
+              fill-rule="evenodd"
+              d="M 137 863 L 273 557 L 261 259 L 557 272 L 863 137 L 727 443 L 739 741 L 443 728 Z M 313 313 L 448 318 L 360 358 L 319 449 Z M 687 687 L 552 682 L 640 642 L 681 551 Z M 281 719 L 415 415 L 719 281 L 585 585 Z"
+            />
+            <polygon id="bp-core" fill="#ffd52a" points="582,418 533,533 418,582 467,467" />
+          </svg>
+        </div>
+
+        <ol class="anatomy-list">
+          <li>
+            <span class="anatomy-num">01</span>
+            <div>
+              <h3>Outer Hairline Bracket Frame</h3>
+              <p>
+                A razor-thin (~3u) skewed architectural frame anchored at <code>(241, 239)</code>
+                and <code>(759, 761)</code>, floating 16u outside the bold frame and terminating
+                cleanly against the slashing star. At icon sizes <code>≤ 20px</code>, this layer
+                can optionally be omitted for optical clarity.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="anatomy-num">02</span>
+            <div>
+              <h3>Fused Skewed Frame &amp; Slashing Rhombus</h3>
+              <p>
+                A bold 52u skewed square merged with an elongated 45° rhombic star spanning
+                <code>(137, 863)</code> to <code>(863, 137)</code> (~2.55:1 aspect ratio). Three
+                negative-space cutouts (two corner triangles and one concentric diamond) are punched
+                via <code>fill-rule="evenodd"</code>.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="anatomy-num">03</span>
+            <div>
+              <h3>Floating Core Diamond</h3>
+              <p>
+                A solid inner rhombus centered at <code>(500, 500)</code> mirroring the exact
+                ~2.55:1 proportion of the outer star, creating a celestial compass / prism focal
+                point. Its width (<code>164u</code>) defines the minimum clearspace unit
+                (<code>1×</code>).
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- KINETIC COUNTER-ROTATION LAB -->
+  <section class="band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="label-kicker" style="color: var(--cel-blue);">Catalogue · 03</p>
+          <h2>Kinetic Counter-Rotation</h2>
+        </div>
+        <p style="max-width: 30rem; margin: 0; font-size: 0.92rem; color: rgba(23,25,29,0.75);">
+          Separating the two parallelograms — the outer skewed frame (clockwise) and the slashing
+          rhombic star (counter-clockwise) — turns the mark into a celestial astrolabe. With
+          <strong>Portal Mask</strong> enabled, the inner diamond dynamically slices through the
+          rear frame so the <code>0°</code> rest pose matches the static emblem exactly.
+        </p>
+      </div>
+
+      <div class="kinetic-grid">
+        <div class="kinetic-stage sky-field grain mode-orbit" id="kinetic-stage" style="--spin-dur: 16s;">
+          <svg
+            id="kinetic-svg"
+            viewBox="80 80 840 840"
+            fill="none"
+            role="img"
+            aria-label="Animated counter-rotating CELESTRA brand mark"
+          >
+            <defs>
+              <!-- Optical portal mask: rotates with the slashing star to keep its inner diamond cleanly transparent -->
+              <mask id="star-portal-mask">
+                <rect x="0" y="0" width="1000" height="1000" fill="#ffffff" />
+                <g class="logo-spin-ccw">
+                  <polygon points="719,281 585,585 281,719 415,415" fill="#000000" />
+                </g>
+              </mask>
+            </defs>
+
+            <!-- Parallelogram 1: Hairline + Bold Skewed Frame (Clockwise) -->
+            <g id="kinetic-frame-wrap" mask="url(#star-portal-mask)">
+              <g class="logo-spin-cw" fill="currentColor">
+                <path
+                  fill-rule="evenodd"
+                  d="M 241 239 L 738 261 L 759 761 L 262 739 Z M 244 242 L 735 264 L 756 758 L 265 736 Z"
+                />
+                <path
+                  fill-rule="evenodd"
+                  d="M 261 259 L 722 279 L 739 741 L 278 721 Z M 313 313 L 672 329 L 687 687 L 328 671 Z"
+                />
+              </g>
+            </g>
+
+            <!-- Parallelogram 2: Slashing Rhombic Star (Counter-Clockwise) -->
+            <g class="logo-spin-ccw" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M 863 137 L 641 641 L 137 863 L 359 359 Z M 719 281 L 585 585 L 281 719 L 415 415 Z"
+              />
+            </g>
+
+            <!-- Anchored Central Core Diamond -->
+            <g class="logo-core-pulse" fill="currentColor">
+              <polygon points="582,418 533,533 418,582 467,467" />
+            </g>
+          </svg>
+          <p class="label-kicker" id="kinetic-hint" style="margin-top:1.25rem; color: var(--cel-cream); opacity:0.8;">
+            Outer Frame CW ↻ · Inner Star CCW ↺
+          </p>
+        </div>
+
+        <div class="kinetic-controls">
+          <div class="control-group">
+            <span class="label-kicker" style="color: var(--cel-blue);">Motion Choreography</span>
+            <div class="control-row">
+              <button type="button" class="ctrl-btn active" data-mode="mode-orbit">Continuous Orbit</button>
+              <button type="button" class="ctrl-btn" data-mode="mode-breath">Editorial Breath</button>
+              <button type="button" class="ctrl-btn" data-mode="mode-hover">Hover Twist</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="label-kicker" style="color: var(--cel-blue);">Layer Blending</span>
+            <div class="control-row">
+              <button type="button" class="ctrl-btn active" data-mask="portal">Portal Mask (True 0°)</button>
+              <button type="button" class="ctrl-btn" data-mask="interlock">Interlocking Rings</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="label-kicker" style="color: var(--cel-blue);">Tempo &amp; Surface</span>
+            <div class="control-row">
+              <button type="button" class="ctrl-btn" data-speed="28s">Slow (28s)</button>
+              <button type="button" class="ctrl-btn active" data-speed="16s">Editorial (16s)</button>
+              <button type="button" class="ctrl-btn" data-speed="6s">Loader (6s)</button>
+              <button type="button" class="ctrl-btn" id="kinetic-pause">Pause</button>
+            </div>
+          </div>
+
+          <p style="margin:0; font-size:0.84rem; color: rgba(23,25,29,0.74);">
+            Honors <code>@media (prefers-reduced-motion: reduce)</code> automatically by freezing
+            at the exact <code>0°</code> brand mark pose.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCKUPS & SCALE -->
+  <section class="band band-cream">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="label-kicker" style="color: var(--cel-blue);">Catalogue · 04</p>
+          <h2>Editorial Lockups &amp; Optical Scale</h2>
+        </div>
+      </div>
+
+      <div class="lockup-grid">
+        <div class="lockup-panel sky-field grain" style="color: var(--cel-cream);">
+          <p class="label-kicker" style="color: var(--cel-yellow);">Primary Horizontal Lockup</p>
+          <div class="lockup-horizontal">
+            <svg width="44" height="44" style="color: var(--cel-yellow); flex-shrink:0;" aria-hidden="true">
+              <use href="#celestra-mark" />
+            </svg>
+            <span class="lockup-wordmark">
+              CELESTRA <span style="color: var(--cel-yellow);">’27</span>
+            </span>
+          </div>
+          <p style="margin:0; font-size:0.8rem; opacity:0.82;">
+            Navbar &amp; Masthead pairing — align mark optical center with <code>Bodoni Moda</code>
+            cap height, separated by <code>12px–16px</code> gap.
+          </p>
+        </div>
+
+        <div class="lockup-panel" style="background: var(--cel-charcoal); color: var(--cel-cream);">
+          <p class="label-kicker" style="color: var(--cel-yellow);">Stacked Dossier Lockup</p>
+          <div style="display:flex; flex-direction:column; align-items:flex-start; gap:0.75rem;">
+            <svg width="56" height="56" style="color: var(--cel-yellow);" aria-hidden="true">
+              <use href="#celestra-mark" />
+            </svg>
+            <div class="lockup-wordmark" style="font-size:1.85rem;">
+              CELESTRA <span style="color: var(--cel-yellow);">’27</span>
+            </div>
+            <p class="label-kicker" style="opacity:0.75; font-size:0.65rem;">IEI TKMCE · KOLLAM</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="scale-row">
+        <div class="scale-item">
+          <svg width="16" height="16" style="color: var(--cel-deep);" aria-hidden="true"><use href="#celestra-mark" /></svg>
+          <span>16px</span>
+        </div>
+        <div class="scale-item">
+          <svg width="24" height="24" style="color: var(--cel-deep);" aria-hidden="true"><use href="#celestra-mark" /></svg>
+          <span>24px</span>
+        </div>
+        <div class="scale-item">
+          <svg width="32" height="32" style="color: var(--cel-deep);" aria-hidden="true"><use href="#celestra-mark" /></svg>
+          <span>32px</span>
+        </div>
+        <div class="scale-item">
+          <svg width="48" height="48" style="color: var(--cel-deep);" aria-hidden="true"><use href="#celestra-mark" /></svg>
+          <span>48px</span>
+        </div>
+        <div class="scale-item">
+          <svg width="80" height="80" style="color: var(--cel-deep);" aria-hidden="true"><use href="#celestra-mark" /></svg>
+          <span>80px</span>
+        </div>
+        <div class="scale-item">
+          <svg width="128" height="128" style="color: var(--cel-deep);" aria-hidden="true"><use href="#celestra-mark" /></svg>
+          <span>128px</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CODE SNIPPETS -->
+  <section class="band band-charcoal" id="code">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="label-kicker" style="color: var(--cel-yellow);">Catalogue · 05</p>
+          <h2>Production SVG &amp; HTML Markup</h2>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-panel">
+          <div class="code-header">
+            <span class="label-kicker" style="color: var(--cel-yellow);">Standalone Inline SVG</span>
+            <button type="button" class="layer-btn" id="copy-svg-btn">Copy SVG</button>
+          </div>
+          <pre id="svg-code">&lt;svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="120 120 760 760"
+  fill="none"
+  role="img"
+  aria-label="CELESTRA brand mark"
+&gt;
+  &lt;g fill="currentColor"&gt;
+    &lt;path
+      fill-rule="evenodd"
+      d="M 241 239 L 598 255 L 590 258 L 244 242 L 258 589 L 255 598 Z
+         M 759 761 L 402 745 L 410 742 L 756 758 L 742 411 L 745 402 Z"
+    /&gt;
+    &lt;path
+      fill-rule="evenodd"
+      d="M 137 863 L 273 557 L 261 259 L 557 272 L 863 137 L 727 443 L 739 741 L 443 728 Z
+         M 313 313 L 448 318 L 360 358 L 319 449 Z
+         M 687 687 L 552 682 L 640 642 L 681 551 Z
+         M 281 719 L 415 415 L 719 281 L 585 585 Z"
+    /&gt;
+    &lt;polygon points="582,418 533,533 418,582 467,467" /&gt;
+  &lt;/g&gt;
+&lt;/svg&gt;</pre>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-header">
+            <span class="label-kicker" style="color: var(--cel-yellow);">HTML Brand Lockup</span>
+            <button type="button" class="layer-btn" id="copy-html-btn">Copy HTML</button>
+          </div>
+          <pre id="html-code">&lt;a href="/" class="inline-flex items-center gap-3 text-cel-cream"&gt;
+  &lt;svg
+    viewBox="120 120 760 760"
+    class="h-8 w-8 text-cel-yellow"
+    aria-hidden="true"
+  &gt;
+    &lt;g fill="currentColor"&gt;
+      &lt;path fill-rule="evenodd" d="M 241 239 L 598 255 L 590 258 L 244 242 L 258 589 L 255 598 Z M 759 761 L 402 745 L 410 742 L 756 758 L 742 411 L 745 402 Z" /&gt;
+      &lt;path fill-rule="evenodd" d="M 137 863 L 273 557 L 261 259 L 557 272 L 863 137 L 727 443 L 739 741 L 443 728 Z M 313 313 L 448 318 L 360 358 L 319 449 Z M 687 687 L 552 682 L 640 642 L 681 551 Z M 281 719 L 415 415 L 719 281 L 585 585 Z" /&gt;
+      &lt;polygon points="582,418 533,533 418,582 467,467" /&gt;
+    &lt;/g&gt;
+  &lt;/svg&gt;
+  &lt;span class="font-display text-2xl leading-none tracking-tight"&gt;
+    CELESTRA &lt;span class="text-cel-yellow"&gt;&amp;rsquo;27&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const layerMap = {
+      grid: document.getElementById("bp-grid"),
+      hairline: document.getElementById("bp-hairline"),
+      body: document.getElementById("bp-body"),
+      core: document.getElementById("bp-core"),
+    };
+
+    document.querySelectorAll("[data-layer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-layer");
+        const el = layerMap[key];
+        const active = btn.classList.toggle("active");
+        if (el) el.style.display = active ? "" : "none";
+      });
+    });
+
+    function wireCopy(buttonId, sourceId, doneLabel) {
+      const btn = document.getElementById(buttonId);
+      const src = document.getElementById(sourceId);
+      if (!btn || !src) return;
+      const orig = btn.textContent;
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(src.textContent);
+          btn.textContent = doneLabel;
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+        } catch {
+          btn.textContent = "Select & Copy";
+        }
+      });
+    }
+
+    wireCopy("copy-svg-top", "svg-code", "Copied SVG");
+    wireCopy("copy-svg-btn", "svg-code", "Copied");
+    wireCopy("copy-html-btn", "html-code", "Copied");
+
+    // Kinetic Motion Lab controls
+    const kineticStage = document.getElementById("kinetic-stage");
+    const kineticFrameWrap = document.getElementById("kinetic-frame-wrap");
+    const kineticHint = document.getElementById("kinetic-hint");
+    const pauseBtn = document.getElementById("kinetic-pause");
+
+    document.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-mode]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const mode = btn.getAttribute("data-mode");
+        kineticStage.classList.remove("mode-orbit", "mode-breath", "mode-hover", "is-paused");
+        kineticStage.classList.add(mode);
+        pauseBtn.textContent = "Pause";
+        kineticHint.textContent =
+          mode === "mode-hover"
+            ? "Hover over the stage to twist ±45°"
+            : "Outer Frame CW ↻ · Inner Star CCW ↺";
+      });
+    });
+
+    document.querySelectorAll("[data-mask]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-mask]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const kind = btn.getAttribute("data-mask");
+        if (kind === "portal") {
+          kineticFrameWrap.setAttribute("mask", "url(#star-portal-mask)");
+          kineticFrameWrap.removeAttribute("opacity");
+        } else {
+          kineticFrameWrap.removeAttribute("mask");
+          kineticFrameWrap.setAttribute("opacity", "0.78");
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-speed]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-speed]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        kineticStage.style.setProperty("--spin-dur", btn.getAttribute("data-speed"));
+      });
+    });
+
+    pauseBtn.addEventListener("click", () => {
+      const paused = kineticStage.classList.toggle("is-paused");
+      pauseBtn.textContent = paused ? "Play" : "Pause";
+    });
+  </script>
+</body>
+</html>

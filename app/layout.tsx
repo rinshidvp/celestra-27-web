@@ -3,6 +3,7 @@ import { Bodoni_Moda, Manrope } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/util/components/Navbar";
 import Footer from "@/util/components/Footer";
+import MotionProvider from "@/util/components/MotionProvider";
 
 const bodoni = Bodoni_Moda({
   variable: "--font-bodoni",
@@ -33,11 +34,13 @@ export default function RootLayout({
         <link rel="icon" href="/logo/logo.png" />
       </head>
       <body className={`${bodoni.variable} ${manrope.variable} antialiased bg-cel-off text-cel-charcoal`}>
-        <div className="min-h-screen flex flex-col">
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </div>
+        <MotionProvider>
+          <div className="min-h-screen flex flex-col">
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+        </MotionProvider>
       </body>
     </html>
   );

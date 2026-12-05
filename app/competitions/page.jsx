@@ -9,10 +9,10 @@ function Competitions() {
       <div className="sky-field grain relative overflow-hidden px-6 pb-16 pt-32 text-cel-cream md:pt-40">
         <div className="relative mx-auto max-w-7xl">
           <p className="label-kicker text-cel-yellow">Catalogue · 02</p>
-          <h1 className="font-display mt-4 text-6xl leading-none md:text-8xl">
+          <h1 className="font-display mt-4 text-5xl leading-none sm:text-6xl md:text-8xl">
             Competitions
           </h1>
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-cel-cream/80">
+          <p className="mt-6 max-w-md text-base leading-relaxed text-cel-cream/90">
             Contests from the CELESTRA programme. Register from each competition page when
             entries are open.
           </p>
@@ -22,24 +22,28 @@ function Competitions() {
       <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
           {competitions.map((competition, index) => (
-            <Reveal key={index} delay={(index % 3) * 80} className="card-editorial">
+            <Reveal key={competition.id} delay={(index % 3) * 80} className="card-editorial">
               <Link href={`/competitions/${competition.id}`} className="group block">
-                <div className="card-media relative overflow-hidden bg-cel-off img-offset">
-                  <img
-                    src={competition.image}
-                    alt={competition.title}
-                    className="h-72 w-full object-contain"
-                  />
+                <div className="mr-[18px] mb-[18px]">
+                  <div className="card-media relative overflow-hidden bg-cel-cream img-offset">
+                    <img
+                      src={competition.image}
+                      alt={competition.title}
+                      width={600}
+                      height={400}
+                      className="h-72 w-full object-cover"
+                    />
+                  </div>
                 </div>
-                <p className="label-kicker mt-8 text-cel-blue">
+                <p className="label-kicker mt-4 text-cel-deep">
                   {String(index + 1).padStart(2, "0")}
                 </p>
-                <h3 className="font-display mt-2 text-3xl leading-tight">{competition.title}</h3>
-                <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-cel-charcoal/65">
+                <h2 className="font-display mt-2 text-3xl leading-tight">{competition.title}</h2>
+                <p className="mt-3 line-clamp-2 text-base leading-relaxed text-cel-charcoal/80">
                   {competition.description}
                 </p>
-                <span className="mt-6 inline-block text-[11px] tracking-[0.28em] uppercase text-cel-blue group-hover:text-cel-deep">
-                  Register now →
+                <span className="mt-6 inline-block text-xs font-semibold tracking-[0.2em] uppercase text-cel-deep group-hover:text-cel-charcoal transition-colors">
+                  View details →
                 </span>
               </Link>
             </Reveal>

@@ -21,6 +21,15 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
+
   const navItems = [
     { path: "/", label: "Home" },
     { path: "/events", label: "Events" },
@@ -40,39 +49,57 @@ function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-20">
-          <Link href="/" className="flex items-baseline gap-2">
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-baseline gap-2 py-2"
+          >
             <span className="font-display text-2xl leading-none tracking-tight">
               CELESTRA
             </span>
-            <span className="font-display text-lg text-cel-yellow">&rsquo;27</span>
+            <span
+              className={`font-display text-lg ${
+                light ? "text-cel-yellow" : "text-cel-deep"
+              }`}
+            >
+              &rsquo;27
+            </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-2">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 href={item.path}
-                className={`px-4 py-2 text-[11px] tracking-[0.28em] uppercase transition-colors ${
+                className={`inline-flex min-h-11 items-center px-4 py-2 text-xs font-medium tracking-[0.2em] uppercase transition-colors ${
                   isActive(item.path)
-                    ? "text-cel-yellow"
+                    ? light
+                      ? "text-cel-yellow font-semibold"
+                      : "text-cel-deep font-semibold border-b-2 border-cel-deep"
                     : light
-                      ? "text-cel-cream/80 hover:text-cel-yellow"
-                      : "text-cel-charcoal/70 hover:text-cel-blue"
+                      ? "text-cel-cream/90 hover:text-cel-yellow"
+                      : "text-cel-charcoal/80 hover:text-cel-deep"
                 }`}
               >
                 {item.label}
               </Link>
             ))}
-            <Link href="/events" className="ml-4 cta-pill !py-2.5 !px-4">
+            <Link href="/events" className="ml-4 cta-pill !py-2.5 !px-5">
               Register
             </Link>
           </div>
 
           <div className="md:hidden">
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex items-center justify-center p-2 transition-colors focus:outline-none"
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center p-2 transition-colors ${
+                light
+                  ? "focus-visible:outline-cel-yellow"
+                  : "focus-visible:outline-cel-deep"
+              }`}
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
+              aria-controls="mobile-nav-menu"
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -81,14 +108,19 @@ function Navbar() {
       </div>
 
       {isOpen && (
-        <div className="md:hidden bg-cel-off text-cel-charcoal border-t border-cel-charcoal/10">
-          <div className="px-6 py-6 space-y-2">
+        <div
+          id="mobile-nav-menu"
+          className="md:hidden bg-cel-off text-cel-charcoal border-t border-cel-charcoal/10"
+        >
+          <div className="px-6 py-6 space-y-1">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 href={item.path}
-                className={`block py-3 text-sm tracking-[0.28em] uppercase ${
-                  isActive(item.path) ? "text-cel-blue" : "text-cel-charcoal"
+                className={`flex min-h-11 items-center py-3 text-sm font-medium tracking-[0.2em] uppercase transition-colors ${
+                  isActive(item.path)
+                    ? "text-cel-deep font-semibold"
+                    : "text-cel-charcoal hover:text-cel-deep"
                 }`}
                 onClick={() => setIsOpen(false)}
               >
@@ -97,7 +129,7 @@ function Navbar() {
             ))}
             <Link
               href="/events"
-              className="mt-4 inline-flex cta-pill"
+              className="mt-4 inline-flex w-full justify-center cta-pill"
               onClick={() => setIsOpen(false)}
             >
               Register

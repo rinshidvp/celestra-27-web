@@ -1,0 +1,32 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="120 120 760 760"
+  fill="none"
+  role="img"
+  aria-label="CELESTRA brand mark"
+>
+  <title>CELESTRA Brand Mark</title>
+  <!--
+    CELESTRA Geometric Emblem (centered at 500, 500)
+    Layer 1: Outer hairline skewed frame (top-left & bottom-right brackets)
+    Layer 2: Bold skewed frame fused with slashing rhombic star (transparent cutouts via evenodd)
+    Layer 3: Floating central core diamond
+  -->
+  <g fill="#ffd52a">
+    <!-- Outer hairline skewed frame (2.5u stroke feel, crisp miter joins) -->
+    <path
+      fill-rule="evenodd"
+      d="M 241 239 L 598 255 L 590 258 L 244 242 L 258 589 L 255 598 Z M 759 761 L 402 745 L 410 742 L 756 758 L 742 411 L 745 402 Z"
+    />
+    <!-- Bold skewed frame + slashing star with transparent negative-space cutouts -->
+    <path
+      fill-rule="evenodd"
+      d="M 137 863 L 273 557 L 261 259 L 557 272 L 863 137 L 727 443 L 739 741 L 443 728 Z
+         M 313 313 L 448 318 L 360 358 L 319 449 Z
+         M 687 687 L 552 682 L 640 642 L 681 551 Z
+         M 281 719 L 415 415 L 719 281 L 585 585 Z"
+    />
+    <!-- Central floating core diamond -->
+    <polygon points="582,418 533,533 418,582 467,467" />
+  </g>
+</svg>
